@@ -314,6 +314,9 @@
     background:linear-gradient(to top,rgba(20,17,12,.66),rgba(20,17,12,0));
   }
   .gallery figure[hidden]{display:none}
+  /* comparison plates: two photos on a cream mount, so the caption sits in ink on the mount */
+  .gallery figure.plate{background:var(--cream)}
+  .gallery figure.plate figcaption{background:none;color:var(--muted);padding:0 12px 12px}
   .gallery figure.cta-tile{
     background:var(--ink);display:flex;align-items:center;justify-content:center;
     grid-column:1/-1;aspect-ratio:auto;padding:clamp(26px,3.4vw,42px) clamp(20px,3vw,36px);
@@ -777,15 +780,15 @@
           <img src="assets/r-scalp-10.jpg" width="2048" height="1536" alt="Scalp SMP at the crown, before and after" loading="lazy">
           <figcaption data-i18n="cap.s10">Scalp SMP · crown, before and after</figcaption>
         </figure>
-        <figure data-cat="scalp" class="w">
-          <img src="assets/r-scalp-11.jpg" width="2048" height="1365" alt="Scalp SMP on a man's crown, before and after, healed after two sessions" loading="lazy">
+        <figure data-cat="scalp" class="w plate">
+          <img src="assets/r-scalp-11.jpg" width="2048" height="1365" alt="Scalp SMP on a man's crown, before on the left and healed after two sessions on the right" loading="lazy">
           <figcaption data-i18n="cap.s11">Scalp SMP · male crown, healed after 2 sessions</figcaption>
         </figure>
         <figure data-cat="scalp">
           <img src="assets/r-scalp-12.jpg" width="990" height="2048" alt="Scalp SMP on a woman's parting and crown, before and after, healed after two sessions" loading="lazy">
           <figcaption data-i18n="cap.s12">Parting &amp; crown SMP · healed after 2 sessions</figcaption>
         </figure>
-        <figure data-cat="scalp" class="w">
+        <figure data-cat="scalp" class="w plate">
           <img src="assets/r-scalp-13.jpg" width="2048" height="1365" alt="Scalp SMP over the back and crown, before on the left and healed after on the right" loading="lazy">
           <figcaption data-i18n="cap.s13">Scalp SMP · back and crown, before and after</figcaption>
         </figure>
