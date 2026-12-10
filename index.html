@@ -396,14 +396,15 @@
   .card h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,30px);margin:0 0 12px}
   .card p{margin:0 0 6px;font-size:14px;line-height:1.8;color:var(--ink-soft)}
   .channels{margin-top:18px;border-top:1px solid var(--line)}
-  .channels a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);transition:color .3s ease}
-  .channels a:hover,.channels a:focus-visible{color:var(--gold)}
+  .channels a,.channels button{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);transition:color .3s ease}
+  .channels button{width:100%;border-top:0;border-left:0;border-right:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .channels a:hover,.channels a:focus-visible,.channels button:hover,.channels button:focus-visible{color:var(--gold)}
   .channels .lbl{display:flex;flex-direction:column;gap:3px}
   .channels .lbl b{font-weight:400;font-size:13.5px;letter-spacing:.04em}
   .channels .lbl span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .channels .lbl span.handle{text-transform:none;letter-spacing:.06em;font-size:11.5px}
   .channels .arw{font-size:14px;color:var(--gold);transition:transform .3s ease}
-  .channels a:hover .arw{transform:translateX(4px)}
+  .channels a:hover .arw,.channels button:hover .arw{transform:translateX(4px)}
 
   /* ---------- footer ---------- */
   footer.site{border-top:1px solid var(--line);padding:44px 0 40px;background:rgba(239,232,219,.35)}
@@ -411,9 +412,34 @@
   .foot .brand .mark{font-size:20px}
   .foot p{margin:10px 0 0;font-size:11px;letter-spacing:.12em;color:var(--muted);line-height:1.9}
   .foot .right{text-align:right}
-  .foot .right a{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-left:18px}
-  .foot .right a:hover{color:var(--gold)}
+  .foot .right a,.foot .right button{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-left:18px}
+  .foot .right button{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+  .foot .right a:hover,.foot .right a:focus-visible,.foot .right button:hover,.foot .right button:focus-visible{color:var(--gold)}
   .foot .copy{font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:14px}
+
+  /* ---------- WeChat QR modal ---------- */
+  .qr-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,32px)}
+  .qr-modal.is-open{display:flex}
+  .qr-modal__backdrop{position:absolute;inset:0;background:rgba(20,17,12,.64)}
+  .qr-modal__box{
+    position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;-webkit-overflow-scrolling:touch;
+    background:var(--ivory);border:1px solid rgba(36,32,25,.14);
+    box-shadow:0 40px 90px -40px rgba(15,12,8,.78);
+    padding:clamp(22px,4vw,32px) clamp(18px,4vw,30px) clamp(20px,3vw,26px);text-align:center;
+  }
+  .qr-modal__close{
+    position:absolute;top:4px;right:4px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+    border:0;background:none;color:var(--ink-soft);font-size:24px;line-height:1;cursor:pointer;
+  }
+  .qr-modal__close:hover,.qr-modal__close:focus-visible{color:var(--gold)}
+  .qr-modal__kicker{margin:0 0 6px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .qr-modal h2{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.25;margin:0 0 4px}
+  .qr-modal__sub{margin:0 0 16px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .qr-modal__qr{display:block;width:min(300px,70vw);height:auto;margin:0 auto;background:#fff;padding:8px;border:1px solid rgba(36,32,25,.12)}
+  .qr-modal__help{margin:16px 0 0;font-size:13.5px;line-height:1.8;color:var(--ink-soft)}
+  .qr-modal__note{margin:8px 0 0;font-size:11px;line-height:1.7;color:var(--muted);letter-spacing:.02em}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  body.qr-lock{overflow:hidden}
 
   /* ---------- reveal ---------- */
   @media (prefers-reduced-motion: no-preference){
@@ -467,7 +493,7 @@
     .info .row{grid-template-columns:1fr;gap:6px}
     .foot{flex-direction:column;align-items:flex-start}
     .foot .right{text-align:left}
-    .foot .right a{margin:0 16px 0 0}
+    .foot .right a,.foot .right button{margin:0 16px 0 0}
     .gallery{grid-template-columns:1fr}
     .gallery figure.w{grid-column:span 1;aspect-ratio:4/3}
     .cta-tile a{flex-direction:column;gap:6px}
@@ -512,7 +538,7 @@
           <a class="btn" href="#visit" data-i18n="hero.cta1">Book an appointment</a>
           <a class="link-arrow" href="#styles"><span data-i18n="hero.cta2">Brow styles</span> <span aria-hidden="true">→</span></a>
         </div>
-        <p class="price-note reveal" data-i18n="hero.priceNote" data-i18n-html><b>Prices on request</b> — we quote you before you book, on KakaoTalk · LINE · WhatsApp · Instagram DM.</p>
+        <p class="price-note reveal" data-i18n="hero.priceNote" data-i18n-html><b>Prices on request</b> — we quote you before you book, on KakaoTalk · LINE · WhatsApp · WeChat · Instagram DM.</p>
       </div>
       <div class="hero-media reveal">
         <span class="since" data-i18n="hero.since">Since 2010</span>
@@ -921,6 +947,10 @@
             <span class="lbl"><b data-i18n="ch.line">LINE</b><span data-i18n="ch.lineSub">For guests from Japan</span></span>
             <span class="arw" aria-hidden="true">→</span>
           </a>
+          <button type="button" data-wechat aria-haspopup="dialog" aria-controls="wechat-modal">
+            <span class="lbl"><b data-i18n="ch.wechat">WeChat</b><span data-i18n="ch.wechatSub">For guests from China</span></span>
+            <span class="arw" aria-hidden="true">→</span>
+          </button>
           <a href="https://www.instagram.com/jj_beautylab/" target="_blank" rel="noopener">
             <span class="lbl"><b data-i18n="ch.ig">Instagram DM</b><span class="handle">@jj_beautylab</span></span>
             <span class="arw" aria-hidden="true">→</span>
@@ -947,10 +977,25 @@
       <a href="https://pf.kakao.com/_HpHIG" target="_blank" rel="noopener">KakaoTalk</a>
       <a href="https://line.me/ti/p/lEvRVwhlFX" target="_blank" rel="noopener">LINE</a>
       <a data-wa href="https://wa.me/821047585658" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" data-wechat aria-haspopup="dialog" aria-controls="wechat-modal">WeChat</button>
       <p class="copy" data-i18n="footer.rights">© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.</p>
     </div>
   </div>
 </footer>
+
+<div class="qr-modal" id="wechat-modal" aria-hidden="true">
+  <div class="qr-modal__backdrop" data-qr-close></div>
+  <div class="qr-modal__box" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" aria-describedby="wechat-modal-help">
+    <button type="button" class="qr-modal__close" data-qr-close><span aria-hidden="true">×</span><span class="sr-only" data-i18n="wx.close">Close</span></button>
+    <p class="qr-modal__kicker">WeChat</p>
+    <h2 id="wechat-modal-title" data-i18n="wx.title">Add us on WeChat</h2>
+    <p class="qr-modal__sub" data-i18n="wx.sub">For guests from China</p>
+    <img class="qr-modal__qr" src="assets/wechat-qr.jpg" width="888" height="1206"
+         alt="WeChat QR code for JJ BEAUTY LAB — scan to add us as a friend" data-i18n-alt="wx.alt" decoding="async">
+    <p class="qr-modal__help" id="wechat-modal-help" data-i18n="wx.help">Open the WeChat app, tap “+” at the top right → Scan, and point the camera at the code to add us as a friend.</p>
+    <p class="qr-modal__note" data-i18n="wx.note">Viewing this on your phone? Save the image and use “Scan from Album”.</p>
+  </div>
+</div>
 
 <script type="application/json" id="i18n-data">
 {
@@ -968,7 +1013,7 @@
     "hero.lead": "Seventeen years and more than fifteen thousand treatments, all by hand in the middle of Myeongdong. A pain-free hairstroke technique that needs no numbing cream, and a design made for one face only — yours.",
     "hero.cta1": "Book an appointment",
     "hero.cta2": "Brow styles",
-    "hero.priceNote": "<b>Prices on request</b> — we quote you before you book, on KakaoTalk · LINE · WhatsApp · Instagram DM.",
+    "hero.priceNote": "<b>Prices on request</b> — we quote you before you book, on KakaoTalk · LINE · WhatsApp · WeChat · Instagram DM.",
     "hero.since": "Since 2010",
     "hero.caption": "Hairstroke brows, healed — tap Before to compare",
     "band": "Pain-free technique ✦ No numbing cream ✦ 15,000+ treatments ✦ 1:1 custom design ✦ Myeongdong · Seoul ✦ Since 2010",
@@ -1116,6 +1161,14 @@
     "ch.wa": "WhatsApp",
     "ch.line": "LINE",
     "ch.lineSub": "For guests from Japan",
+    "ch.wechat": "WeChat",
+    "ch.wechatSub": "For guests from China",
+    "wx.title": "Add us on WeChat",
+    "wx.sub": "For guests from China",
+    "wx.alt": "WeChat QR code for JJ BEAUTY LAB — scan it to add us as a friend",
+    "wx.help": "Open the WeChat app, tap “+” at the top right → Scan, and point the camera at the code to add us as a friend.",
+    "wx.note": "Viewing this on your phone? Save the image and choose “Scan from Album”.",
+    "wx.close": "Close",
     "ch.ig": "Instagram DM",
     "ch.call": "Call the studio",
     "ch.callSub": "0507-1331-5658",
@@ -1147,7 +1200,7 @@
     "hero.lead": "明洞の中心で17年、1万5千件以上を手で描いてきました。麻酔クリームに頼らない無痛のヘアストローク、そして世界にひとつ、あなたの顔のためのデザイン。",
     "hero.cta1": "ご予約はこちら",
     "hero.cta2": "眉スタイルを見る",
-    "hero.priceNote": "<b>料金はお問い合わせください</b> — ご予約前に、カカオトーク・LINE・WhatsApp・Instagram DMでお見積りをお伝えします。",
+    "hero.priceNote": "<b>料金はお問い合わせください</b> — ご予約前に、カカオトーク・LINE・WhatsApp・WeChat・Instagram DMでお見積りをお伝えします。",
     "hero.since": "2010年から",
     "hero.caption": "ヘアストローク眉（定着後）— ビフォーに切り替えて比較",
     "band": "無痛テクニック ✦ 麻酔クリーム不要 ✦ 施術1万5千件以上 ✦ 完全1:1デザイン ✦ 明洞・ソウル ✦ 2010年から",
@@ -1295,6 +1348,14 @@
     "ch.wa": "WhatsApp",
     "ch.line": "LINE",
     "ch.lineSub": "日本からのお客様に",
+    "ch.wechat": "WeChat",
+    "ch.wechatSub": "中国語対応",
+    "wx.title": "WeChatで友だち追加",
+    "wx.sub": "中国語対応",
+    "wx.alt": "JJ BEAUTY LABのWeChat QRコード — スキャンして友だち追加",
+    "wx.help": "WeChatを開き、右上の「＋」→「スキャン」でこのコードを読み取ると、友だち追加できます。",
+    "wx.note": "スマートフォンでご覧の場合は、画像を保存して「アルバムからスキャン」をお使いください。",
+    "wx.close": "閉じる",
     "ch.ig": "Instagram DM",
     "ch.call": "お電話",
     "ch.callSub": "0507-1331-5658",
@@ -1326,7 +1387,7 @@
     "hero.lead": "17年來在明洞中心，用手完成超過一萬五千件施術。不需麻藥的無痛飄眉，以及只為您一張臉設計的專屬眉型。",
     "hero.cta1": "預約療程",
     "hero.cta2": "看眉型指南",
-    "hero.priceNote": "<b>價格請洽詢</b> — 預約前，我們會在 KakaoTalk・LINE・WhatsApp・Instagram 私訊中報價。",
+    "hero.priceNote": "<b>價格請洽詢</b> — 預約前，我們會在 KakaoTalk・LINE・WhatsApp・WeChat・Instagram 私訊中報價。",
     "hero.since": "2010年起",
     "hero.caption": "飄眉（定色後）— 切換 Before 即可比較",
     "band": "無痛技法 ✦ 不需麻藥 ✦ 逾 15,000 件施術 ✦ 一對一專屬設計 ✦ 明洞・首爾 ✦ 2010年起",
@@ -1474,6 +1535,14 @@
     "ch.wa": "WhatsApp",
     "ch.line": "LINE",
     "ch.lineSub": "適合日本旅客",
+    "ch.wechat": "WeChat",
+    "ch.wechatSub": "微信預約",
+    "wx.title": "用微信加入好友",
+    "wx.sub": "微信預約",
+    "wx.alt": "JJ BEAUTY LAB 微信 QR 碼 — 掃描即可加入好友",
+    "wx.help": "開啟微信，點右上角「＋」→「掃描」，對準 QR 碼即可加入好友。",
+    "wx.note": "若您正用手機瀏覽，請先儲存圖片，再從相簿選擇掃描。",
+    "wx.close": "關閉",
     "ch.ig": "Instagram 私訊",
     "ch.call": "電話預約",
     "ch.callSub": "0507-1331-5658",
@@ -1505,7 +1574,7 @@
     "hero.lead": "명동 한복판에서 17년, 1만 5천 건이 넘는 시술을 손으로 해 왔습니다. 통증방지제 없이도 편안한 헤어스트록, 그리고 세상에 하나뿐인 얼굴을 위한 1:1 맞춤 디자인.",
     "hero.cta1": "예약하기",
     "hero.cta2": "눈썹 스타일 보기",
-    "hero.priceNote": "<b>가격은 문의 후 안내</b> — 예약 전에 카카오톡 · LINE · WhatsApp · 인스타 DM으로 견적을 드립니다.",
+    "hero.priceNote": "<b>가격은 문의 후 안내</b> — 예약 전에 카카오톡 · LINE · WhatsApp · WeChat · 인스타 DM으로 견적을 드립니다.",
     "hero.since": "2010년부터",
     "hero.caption": "헤어스트록 눈썹(자리 잡은 후) — Before로 바꿔 비교",
     "band": "무통증 시술 ✦ 통증방지제 없이 ✦ 누적 15,000건 이상 ✦ 1:1 맞춤 디자인 ✦ 명동 · 서울 ✦ 2010년부터",
@@ -1653,6 +1722,14 @@
     "ch.wa": "WhatsApp",
     "ch.line": "LINE",
     "ch.lineSub": "일본 고객에게",
+    "ch.wechat": "WeChat",
+    "ch.wechatSub": "중국 고객",
+    "wx.title": "위챗으로 친구 추가",
+    "wx.sub": "중국 고객",
+    "wx.alt": "JJ BEAUTY LAB 위챗 QR코드 — 스캔해서 친구 추가",
+    "wx.help": "위챗 앱을 열고 오른쪽 위 ‘+’ → ‘스캔’으로 이 QR코드를 비추면 친구로 추가됩니다.",
+    "wx.note": "휴대폰으로 이 화면을 보고 계시면 이미지를 저장한 뒤 ‘앨범에서 스캔’을 이용해 주세요.",
+    "wx.close": "닫기",
     "ch.ig": "인스타 DM",
     "ch.call": "전화 예약",
     "ch.callSub": "0507-1331-5658",
@@ -1752,6 +1829,48 @@
     };
     baBtns.forEach(function (b) {
       b.addEventListener("click", function () { setBA(b.getAttribute("data-ba")); });
+    });
+  }
+
+  /* ---- WeChat QR modal ---- */
+  var wxModal = document.getElementById("wechat-modal");
+  if (wxModal) {
+    var wxBox = wxModal.querySelector(".qr-modal__box");
+    var wxCloseBtn = wxModal.querySelector(".qr-modal__close");
+    var wxLastFocus = null;
+
+    var openWx = function () {
+      wxLastFocus = document.activeElement;
+      wxModal.classList.add("is-open");
+      wxModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("qr-lock");
+      if (wxCloseBtn) wxCloseBtn.focus();
+    };
+    var closeWx = function () {
+      if (!wxModal.classList.contains("is-open")) return;
+      wxModal.classList.remove("is-open");
+      wxModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("qr-lock");
+      if (wxLastFocus && wxLastFocus.focus) wxLastFocus.focus();
+    };
+
+    document.querySelectorAll("[data-wechat]").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); openWx(); });
+    });
+    wxModal.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === wxModal || (t && t.closest && t.closest("[data-qr-close]"))) closeWx();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!wxModal.classList.contains("is-open")) return;
+      if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); closeWx(); return; }
+      if (e.key === "Tab" && wxBox) {
+        var f = wxBox.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
   }
 
