@@ -242,10 +242,13 @@
     .salon-box{grid-template-columns:1fr}
   }
   @media (max-width:720px){
-    .bar{height:60px;gap:8px}
-    .brand .thin{display:none}
-    .back{font-size:9px;letter-spacing:.1em}
-    .langs button{padding:7px 5px;font-size:10px;letter-spacing:0}
+    .bar{flex-wrap:wrap;height:auto;padding:10px 0 9px;row-gap:5px}
+    .head-links{display:contents}
+    .brand{order:1}
+    .brand .mark{font-size:19px;letter-spacing:.11em}
+    .langs{order:2;margin-left:auto}
+    .back{order:3;flex-basis:100%;justify-content:flex-start;border-bottom:0;padding:1px 0 0;font-size:9px;letter-spacing:.1em}
+    .langs button{padding:6px 5px;font-size:10px;letter-spacing:0}
     .hero{padding-top:34px}
     .grid{grid-template-columns:1fr;gap:22px}
     .steps{grid-template-columns:1fr;gap:26px}
@@ -651,7 +654,7 @@
       return '' +
         '<article class="p-card" id="' + esc(p.id) + '">' +
           '<div class="p-media">' +
-            '<span class="p-cat">' + esc(catLabel(p.category)) + "</span>" +
+            (DATA.categories.length > 1 ? '<span class="p-cat">' + esc(catLabel(p.category)) + "</span>" : "") +
             '<img src="' + esc(p.image) + '" alt="' + esc(p.brand + " " + pick(p.name)) + '" loading="lazy" width="800" height="1000">' +
           "</div>" +
           '<div class="p-body">' +
