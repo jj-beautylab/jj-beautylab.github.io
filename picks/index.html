@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원장님 추천 뷰티템 — JJ BEAUTY LAB 명동</title>
+<meta name="description" content="명동 제이제이뷰티랩 원장이 직접 고른 겨울 건조 피부 필수템 다섯 가지. 에스트라 크림미스트, 하우스오브비 글루타치온 필름, 에스티로더 더블웨어, 글로우 레몬 비타민 토너와 알로에 배리어 크림.">
+<meta name="theme-color" content="#F6F2EA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JJ BEAUTY LAB">
+<meta property="og:title" content="원장님 추천 뷰티템 — JJ BEAUTY LAB 명동">
+<meta property="og:description" content="17년, 15,000건의 시술을 해 온 원장이 겨울 건조 피부를 위해 직접 고른 다섯 가지.">
+<meta property="og:url" content="https://jj-beautylab.github.io/picks/">
+<meta property="og:image" content="https://jj-beautylab.github.io/picks/assets/estee-lauder-double-wear-1n1.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23242019'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='%23D9C6A0' text-anchor='middle'%3EJJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Noto+Serif+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F2EA;
+    --cream-deep:#EFE8DB;
+    --ivory:#FCFAF6;
+    --ink:#242019;
+    --ink-soft:#4C4539;
+    --muted:#7C7264;
+    --gold:#B08F57;
+    --gold-soft:#D6C39C;
+    --line:rgba(36,32,25,.14);
+    --serif:"Cormorant Garamond","Noto Serif KR","Noto Serif JP","Noto Serif TC",Georgia,"Times New Roman",serif;
+    --sans:"Jost",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans KR","Noto Sans JP","PingFang TC","Microsoft JhengHei",sans-serif;
+    --pad:clamp(18px,5vw,64px);
+    --max:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 80% at 85% 0%,rgba(214,195,156,.28),transparent 60%),
+      radial-gradient(90% 60% at 0% 30%,rgba(255,255,255,.55),transparent 65%);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
+  .skip{position:absolute;left:-9999px;top:0}
+  .skip:focus{left:12px;top:12px;background:var(--ink);color:var(--cream);padding:10px 16px;z-index:60}
+  html[lang="ko"] body{word-break:keep-all}
+  html[lang="ja"] body{word-break:auto-phrase}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:30;
+    background:rgba(246,242,234,.95);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid rgba(36,32,25,.10);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+  .brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap;min-width:0}
+  .brand .mark{font-family:var(--serif);font-size:21px;letter-spacing:.15em;font-weight:400}
+  .brand .thin{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .head-links{display:flex;align-items:center;gap:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
+    border-bottom:1px solid rgba(36,32,25,.22);padding-bottom:3px;white-space:nowrap;
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .back:hover,.back:focus-visible{color:var(--gold);border-color:var(--gold)}
+  .langs{display:flex;align-items:center;gap:2px}
+  .langs button{
+    background:none;border:0;cursor:pointer;padding:8px 8px;position:relative;white-space:nowrap;
+    font-size:11px;letter-spacing:.06em;color:var(--muted);transition:color .25s ease;
+  }
+  .langs button::after{content:"";position:absolute;left:8px;right:8px;bottom:2px;height:1px;background:var(--gold);opacity:0;transition:opacity .25s ease}
+  .langs button[aria-pressed="true"]{color:var(--ink)}
+  .langs button[aria-pressed="true"]::after{opacity:1}
+  .langs button:hover{color:var(--ink)}
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    display:flex;align-items:center;gap:14px;
+    font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 20px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.6;flex:none}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,3.4vw,42px);line-height:1.16;letter-spacing:-.005em;margin:0 0 18px}
+  em{font-style:italic;color:var(--gold)}
+  html[lang="ko"] em,html[lang="ja"] em,html[lang="zh-Hant"] em{font-style:normal}
+  .lead{font-size:15.5px;line-height:1.85;color:var(--ink-soft);max-width:56ch;margin:0}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(44px,7vw,84px) 0 clamp(30px,4vw,46px);position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(26px,5vw,64px);align-items:end}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;margin:0 0 22px;
+    font-size:clamp(32px,4.7vw,58px);line-height:1.1;letter-spacing:-.012em;max-width:16ch;
+  }
+  html[lang="ko"] .hero h1{font-size:clamp(31px,4.2vw,50px);line-height:1.22;max-width:19ch}
+  html[lang="ja"] .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.32;max-width:20ch}
+  html[lang="zh-Hant"] .hero h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;max-width:20ch}
+  .hero-side{border-left:1px solid var(--line);padding-left:clamp(16px,3vw,30px)}
+  .hero-side .kicker{font-family:var(--serif);font-size:clamp(30px,3.4vw,40px);line-height:1;margin:0 0 10px;color:var(--gold)}
+  .hero-side p{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.9}
+  .hero-note{margin:22px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted);max-width:52ch}
+
+  /* ---------- filter ---------- */
+  .filters{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    padding:18px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .filters .lbl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+  .filters button{
+    background:none;border:1px solid rgba(36,32,25,.22);cursor:pointer;
+    padding:8px 15px;font-size:11px;letter-spacing:.06em;color:var(--ink-soft);
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .filters button:hover{border-color:var(--gold);color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+
+  /* ---------- product grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(20px,2.6vw,34px);padding:clamp(30px,4vw,52px) 0 clamp(40px,5vw,64px);
+  }
+  .p-card{
+    display:flex;flex-direction:column;background:rgba(252,250,246,.72);
+    border:1px solid rgba(36,32,25,.10);
+    box-shadow:0 24px 50px -42px rgba(36,32,25,.55);
+  }
+  .p-media{
+    position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream-deep);
+  }
+  .p-media img{width:100%;height:100%;object-fit:cover}
+  .p-cat{
+    position:absolute;left:12px;top:12px;z-index:2;
+    background:rgba(252,250,246,.92);color:var(--ink-soft);
+    font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;
+  }
+  .p-body{display:flex;flex-direction:column;gap:12px;padding:20px 20px 22px;flex:1}
+  .p-brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .p-brand b{font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+  .p-brand span{font-size:10px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+  .p-name{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.7vw,22px);line-height:1.3;margin:0}
+  .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .p-tags li{
+    font-size:10px;letter-spacing:.04em;color:var(--muted);
+    border:1px solid rgba(36,32,25,.14);padding:4px 9px;border-radius:999px;
+  }
+  .p-comment{margin:2px 0 0;padding:0 0 0 14px;border-left:1px solid var(--gold-soft)}
+  .p-comment .who{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .p-comment p{margin:0;font-size:13.5px;line-height:1.82;color:var(--ink-soft)}
+  .p-price{margin:0;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+  .p-price b{font-weight:400;color:var(--ink-soft)}
+  .p-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+  .p-buy{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--cream);border:1px solid var(--ink);
+    padding:11px 16px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    transition:background .3s ease,border-color .3s ease,color .3s ease;
+  }
+  .p-buy:hover,.p-buy:focus-visible{background:var(--gold);border-color:var(--gold);color:#fff}
+  .p-alt{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+    border-bottom:1px solid rgba(36,32,25,.22);padding-bottom:3px;
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .p-alt:hover,.p-alt:focus-visible{color:var(--gold);border-color:var(--gold)}
+  .empty{padding:40px 0;color:var(--muted);font-size:14px}
+
+  /* ---------- routine ---------- */
+  .routine{background:rgba(239,232,219,.5);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(46px,6vw,76px) 0}
+  .routine .head{max-width:58ch;margin-bottom:clamp(26px,3vw,38px)}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{position:relative;padding-top:20px;border-top:1px solid rgba(36,32,25,.2)}
+  .steps li::before{
+    counter-increment:s;content:"0" counter(s);
+    font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--gold);
+    position:absolute;top:-9px;left:0;background:var(--cream);padding-right:8px;
+  }
+  .steps h3{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.35;margin:0 0 6px;letter-spacing:.01em}
+  .steps p{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink-soft)}
+
+  /* ---------- salon CTA ---------- */
+  .salon{padding:clamp(46px,6vw,80px) 0}
+  .salon-box{
+    position:relative;overflow:hidden;
+    background:var(--ink);color:var(--cream);
+    padding:clamp(28px,4.4vw,52px);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(22px,4vw,46px);align-items:center;
+  }
+  .salon-box::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(90% 120% at 100% 0%,rgba(176,143,87,.30),transparent 62%);
+  }
+  .salon-box > *{position:relative;z-index:1}
+  .salon-box .eyebrow{color:var(--gold-soft)}
+  .salon-box .eyebrow::before{background:var(--gold-soft)}
+  .salon-box h2{color:var(--cream)}
+  .salon-box p{color:rgba(246,242,234,.82);margin:0;font-size:14px;line-height:1.85;max-width:46ch}
+  .salon-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:0;list-style:none}
+  .salon-facts li{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,242,234,.6)}
+  .salon-cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .btn-cream{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--cream);color:var(--ink);border:1px solid var(--cream);
+    padding:15px 24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    transition:background .3s ease,color .3s ease,border-color .3s ease;
+  }
+  .btn-cream:hover,.btn-cream:focus-visible{background:var(--gold);border-color:var(--gold);color:#fff}
+  .salon-cta .sub{font-size:10px;letter-spacing:.1em;color:rgba(246,242,234,.55)}
+
+  /* ---------- footer ---------- */
+  footer.site{border-top:1px solid var(--line);padding:40px 0 38px;background:rgba(239,232,219,.35)}
+  .foot{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:flex-end}
+  .foot p{margin:10px 0 0;font-size:11px;letter-spacing:.1em;color:var(--muted);line-height:1.9}
+  .foot .right{text-align:right}
+  .foot .right a{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-left:16px}
+  .foot .right a:hover,.foot .right a:focus-visible{color:var(--gold)}
+  .foot .copy{font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:12px}
+  .foot .disc{font-size:10.5px;line-height:1.8;color:var(--muted);max-width:52ch;margin-top:14px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero .wrap{grid-template-columns:1fr;gap:26px;align-items:start}
+    .hero-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .salon-box{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .bar{height:60px;gap:8px}
+    .brand .thin{display:none}
+    .back{font-size:9px;letter-spacing:.1em}
+    .langs button{padding:7px 5px;font-size:10px;letter-spacing:0}
+    .hero{padding-top:34px}
+    .grid{grid-template-columns:1fr;gap:22px}
+    .p-media{aspect-ratio:1/1}
+    .steps{grid-template-columns:1fr;gap:26px}
+    .foot .right{text-align:left}
+    .foot .right a{margin:0 14px 0 0}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#picks" data-i18n="skip">본문으로 건너뛰기</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="https://jj-beautylab.github.io/" aria-label="JJ BEAUTY LAB">
+      <span class="mark">JJ BEAUTY LAB</span>
+      <span class="thin" data-i18n="brand.thin">Director's picks · Myeongdong</span>
+    </a>
+    <div class="head-links">
+      <a class="back" href="https://jj-beautylab.github.io/#reserve">
+        <span aria-hidden="true">←</span><span data-i18n="nav.home">메인 홈페이지 · 시술 예약</span>
+      </a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-i18n="hero.eyebrow">원장님 추천 · 겨울 건조 피부</p>
+        <h1 data-i18n="hero.title" data-i18n-html>겨울 건조 피부에,<br><em>원장님이 직접</em> 고른 다섯 가지.</h1>
+        <p class="lead" data-i18n="hero.lead">명동에서 17년, 시술 전 피부를 다뤄 온 손으로 고른 제품입니다. 시술 전 컨디션을 끌어올리고, 시술 후 예민해진 피부를 달래는 데 실제로 쓰는 것들만 모았습니다.</p>
+        <p class="hero-note" data-i18n="hero.note">구매 링크는 각 브랜드 공식몰·올리브영으로 연결됩니다. 가격과 재고는 판매처 기준이며 달라질 수 있습니다.</p>
+      </div>
+      <div class="hero-side">
+        <p class="kicker" data-i18n="hero.since">17 yrs</p>
+        <p data-i18n="hero.sinceSub">15,000+ treatments<br>Myeongdong, Seoul<br>Since 2010</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="picks">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Category">
+        <span class="lbl" data-i18n="filter.label">분류</span>
+        <div id="filter-buttons" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+      <div class="grid" id="product-grid"></div>
+    </div>
+  </section>
+
+  <section class="routine">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow" data-i18n="routine.eyebrow">원장님의 겨울 순서</p>
+        <h2 data-i18n="routine.title">다섯 개를 어떻게 쓰는지.</h2>
+        <p class="lead" data-i18n="routine.lead">같은 제품도 순서와 양에 따라 결과가 달라집니다. 제가 손님에게 늘 권하는 순서는 이렇습니다.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3 data-i18n="r1.title">토너로 결부터</h3>
+          <p data-i18n="r1.text">레몬 비타민 토너를 화장솜에 덜어 결을 닦아 냅니다. 건조한 날엔 같은 토너로 3분 팩을 한 번 더.</p>
+        </li>
+        <li>
+          <h3 data-i18n="r2.title">수분 한 겹, 미스트</h3>
+          <p data-i18n="r2.text">얼굴에서 30cm, 아토베리어365 크림미스트를 한 겹. 실내에서 당길 때마다 덧뿌리면 됩니다.</p>
+        </li>
+        <li>
+          <h3 data-i18n="r3.title">장벽은 크림으로</h3>
+          <p data-i18n="r3.text">볼과 입가부터 알로에 배리어 서포트 크림을 얇게, 마지막에 손바닥으로 눌러 마무리합니다.</p>
+        </li>
+        <li>
+          <h3 data-i18n="r4.title">특별한 날 전날 밤</h3>
+          <p data-i18n="r4.text">글루타치온 페이스 필름을 1~3시간. 다음 날 아침 베이스는 더블웨어를 얇게 여러 번 얹습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="salon">
+    <div class="wrap">
+      <div class="salon-box">
+        <div>
+          <p class="eyebrow" data-i18n="salon.eyebrow">Myeongdong · since 2010</p>
+          <h2 data-i18n="salon.title">명동 13층, 한 분만을 위한 살롱.</h2>
+          <p data-i18n="salon.text">헤어스트록 눈썹부터 아이라인·입술 블러싱·두피 SMP까지, 17년간 15,000건 넘게 해 온 손으로 시술합니다. 상담에서 디자인과 가격을 함께 정하고, 영어·일본어·중국어로 응대합니다.</p>
+          <ul class="salon-facts">
+            <li data-i18n="salon.addr">명동역 4번 출구 도보 2분 · 13F</li>
+            <li data-i18n="salon.hours">평일 10–21 · 토 10–20 · 일 휴무</li>
+            <li data-i18n="salon.lang">KR · EN · JP · CN</li>
+          </ul>
+        </div>
+        <div class="salon-cta">
+          <a class="btn-cream" href="https://jj-beautylab.github.io/#reserve">
+            <span data-i18n="salon.cta">시술 예약하기</span><span aria-hidden="true">→</span>
+          </a>
+          <span class="sub" data-i18n="salon.ctaSub">카카오톡 · LINE · WhatsApp · 인스타 DM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="https://jj-beautylab.github.io/"><span class="mark">JJ BEAUTY LAB</span></a>
+      <p data-i18n="foot.tagline">반영구화장 · 서울 명동 · 2010년부터</p>
+      <p class="disc" data-i18n="foot.disc">이 페이지의 제품은 원장이 개인적으로 권하는 것으로, 살롱에서 판매하지 않습니다. 구매와 배송은 각 판매처가 처리하며, 가격·구성·재고는 판매처 기준입니다.</p>
+    </div>
+    <div class="right">
+      <a href="https://jj-beautylab.github.io/">Main</a>
+      <a href="https://www.instagram.com/jj_beautylab/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://pf.kakao.com/_HpHIG" target="_blank" rel="noopener">KakaoTalk</a>
+      <a href="https://wa.me/821047585658" target="_blank" rel="noopener">WhatsApp</a>
+      <p class="copy" data-i18n="foot.rights">© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="i18n-data">
+{
+  "ko": {
+    "meta.title": "원장님 추천 뷰티템 — JJ BEAUTY LAB 명동",
+    "meta.desc": "명동 제이제이뷰티랩 원장이 직접 고른 겨울 건조 피부 필수템 다섯 가지. 에스트라 크림미스트, 하우스오브비 글루타치온 필름, 에스티로더 더블웨어, 글로우 레몬 비타민 토너와 알로에 배리어 크림.",
+    "skip": "본문으로 건너뛰기",
+    "brand.thin": "원장님 추천 · 명동",
+    "nav.home": "메인 홈페이지 · 시술 예약",
+    "hero.eyebrow": "원장님 추천 · 겨울 건조 피부",
+    "hero.title": "겨울 건조 피부에,<br><em>원장님이 직접</em> 고른 다섯 가지.",
+    "hero.lead": "명동에서 17년, 시술 전 피부를 다뤄 온 손으로 고른 제품입니다. 시술 전 컨디션을 끌어올리고, 시술 후 예민해진 피부를 달래는 데 실제로 쓰는 것들만 모았습니다.",
+    "hero.note": "구매 링크는 각 브랜드 공식몰·올리브영으로 연결됩니다. 가격과 재고는 판매처 기준이며 달라질 수 있습니다.",
+    "hero.since": "17 yrs",
+    "hero.sinceSub": "시술 15,000건 이상<br>서울 명동<br>2010년부터",
+    "filter.label": "분류",
+    "filter.all": "전체",
+    "card.director": "원장님 한마디",
+    "card.price": "가격대",
+    "card.priceNote": "판매처 기준",
+    "buy.official": "공식몰에서 보기",
+    "buy.oliveyoung": "올리브영에서 보기",
+    "buy.naver": "최저가 검색",
+    "buy.coupang": "쿠팡에서 보기",
+    "buy.store": "구매처 보기",
+    "empty": "해당 분류의 제품이 아직 없습니다.",
+    "routine.eyebrow": "원장님의 겨울 순서",
+    "routine.title": "다섯 개를 어떻게 쓰는지.",
+    "routine.lead": "같은 제품도 순서와 양에 따라 결과가 달라집니다. 제가 손님에게 늘 권하는 순서는 이렇습니다.",
+    "r1.title": "토너로 결부터",
+    "r1.text": "레몬 비타민 토너를 화장솜에 덜어 결을 닦아 냅니다. 건조한 날엔 같은 토너로 3분 팩을 한 번 더.",
+    "r2.title": "수분 한 겹, 미스트",
+    "r2.text": "얼굴에서 30cm, 아토베리어365 크림미스트를 한 겹. 실내에서 당길 때마다 덧뿌리면 됩니다.",
+    "r3.title": "장벽은 크림으로",
+    "r3.text": "볼과 입가부터 알로에 배리어 서포트 크림을 얇게, 마지막에 손바닥으로 눌러 마무리합니다.",
+    "r4.title": "특별한 날 전날 밤",
+    "r4.text": "글루타치온 페이스 필름을 1~3시간. 다음 날 아침 베이스는 더블웨어를 얇게 여러 번 얹습니다.",
+    "salon.eyebrow": "Myeongdong · since 2010",
+    "salon.title": "명동 13층, 한 분만을 위한 살롱.",
+    "salon.text": "헤어스트록 눈썹부터 아이라인·입술 블러싱·두피 SMP까지, 17년간 15,000건 넘게 해 온 손으로 시술합니다. 상담에서 디자인과 가격을 함께 정하고, 영어·일본어·중국어로 응대합니다.",
+    "salon.addr": "명동역 4번 출구 도보 2분 · 13F",
+    "salon.hours": "평일 10–21 · 토 10–20 · 일 휴무",
+    "salon.lang": "KR · EN · JP · CN",
+    "salon.cta": "시술 예약하기",
+    "salon.ctaSub": "카카오톡 · LINE · WhatsApp · 인스타 DM",
+    "foot.tagline": "반영구화장 · 서울 명동 · 2010년부터",
+    "foot.disc": "이 페이지의 제품은 원장이 개인적으로 권하는 것으로, 살롱에서 판매하지 않습니다. 구매와 배송은 각 판매처가 처리하며, 가격·구성·재고는 판매처 기준입니다.",
+    "foot.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+  },
+  "en": {
+    "meta.title": "Director's Picks — JJ BEAUTY LAB, Myeongdong",
+    "meta.desc": "Five winter dry-skin essentials chosen by the director of JJ BEAUTY LAB in Myeongdong: AESTURA cream mist, House of B glutathione face film, Estée Lauder Double Wear, glow lemon vitamin toner and aloe barrier cream.",
+    "skip": "Skip to content",
+    "brand.thin": "Director's picks · Myeongdong",
+    "nav.home": "Main site · Book a treatment",
+    "hero.eyebrow": "The director's picks · Winter dry skin",
+    "hero.title": "For winter-dry skin,<br>five things <em>I chose myself</em>.",
+    "hero.lead": "Seventeen years in Myeongdong, and these are the products my own hands reach for — to bring skin up before a treatment, and to settle it after.",
+    "hero.note": "Links go to each brand's official store or Olive Young. Prices and stock are set by the seller and can change.",
+    "hero.since": "17 yrs",
+    "hero.sinceSub": "15,000+ treatments<br>Myeongdong, Seoul<br>Since 2010",
+    "filter.label": "Category",
+    "filter.all": "All",
+    "card.director": "From the director",
+    "card.price": "Price",
+    "card.priceNote": "at the seller",
+    "buy.official": "Official store",
+    "buy.oliveyoung": "Olive Young",
+    "buy.naver": "Compare prices",
+    "buy.coupang": "Coupang",
+    "buy.store": "Where to buy",
+    "empty": "Nothing in this category yet.",
+    "routine.eyebrow": "The winter order",
+    "routine.title": "How the five are used.",
+    "routine.lead": "The same products give a different result depending on order and amount. This is the order I give every guest.",
+    "r1.title": "Toner first",
+    "r1.text": "Sweep the lemon vitamin toner over the skin on a cotton pad. On dry days, add a three-minute cotton pack with the same toner.",
+    "r2.title": "A layer of water",
+    "r2.text": "AESTURA cream mist from about 30 cm, one pass. Mist again whenever skin tightens indoors.",
+    "r3.title": "Seal it with cream",
+    "r3.text": "Thin layers of aloe barrier cream from the cheeks and mouth outward, finished by pressing with the palms.",
+    "r4.title": "The night before",
+    "r4.text": "Glutathione face film for one to three hours. Next morning, Double Wear in several thin layers.",
+    "salon.eyebrow": "Myeongdong · since 2010",
+    "salon.title": "The thirteenth floor in Myeongdong, one guest at a time.",
+    "salon.text": "From hairstroke brows to eyeliner, lip blushing and scalp SMP — 17 years, more than 15,000 treatments. Design and price are agreed in consultation, in English, Japanese or Chinese.",
+    "salon.addr": "2 min from Myeongdong Stn. Exit 4 · 13F",
+    "salon.hours": "Mon–Fri 10–21 · Sat 10–20 · Sun closed",
+    "salon.lang": "KR · EN · JP · CN",
+    "salon.cta": "Book a treatment",
+    "salon.ctaSub": "KakaoTalk · LINE · WhatsApp · Instagram DM",
+    "foot.tagline": "Semi-permanent makeup · Myeongdong, Seoul · since 2010",
+    "foot.disc": "These are products the director personally recommends; the salon does not sell them. Purchase and delivery are handled by each seller, and price, contents and stock follow the seller's listing.",
+    "foot.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+  },
+  "ja": {
+    "meta.title": "院長のおすすめビューティーアイテム — JJ BEAUTY LAB 明洞",
+    "meta.desc": "明洞ジェイジェイビューティーラボの院長が選んだ冬の乾燥肌の必需品5つ。エストラ クリームミスト、ハウスオブビー グルタチオンフィルム、エスティローダー ダブルウェア、グロウ レモンビタミントナーとアロエバリアクリーム。",
+    "skip": "本文へスキップ",
+    "brand.thin": "院長のおすすめ · 明洞",
+    "nav.home": "メインサイト · 施術予約",
+    "hero.eyebrow": "院長のおすすめ · 冬の乾燥肌",
+    "hero.title": "冬の乾燥肌に、<br><em>院長が選んだ</em> 5つ。",
+    "hero.lead": "明洞で17年、施術前の肌に触れてきた手で選んだ製品です。施術前に肌の調子を整え、施術後に敏感になった肌をなだめるために、実際に使っているものだけを集めました。",
+    "hero.note": "購入リンクは各ブランドの公式ストア・オリーブヤングにつながります。価格と在庫は販売元基準で、変わることがあります。",
+    "hero.since": "17 yrs",
+    "hero.sinceSub": "施術15,000件以上<br>ソウル・明洞<br>2010年から",
+    "filter.label": "カテゴリー",
+    "filter.all": "すべて",
+    "card.director": "院長より",
+    "card.price": "価格帯",
+    "card.priceNote": "販売元基準",
+    "buy.official": "公式ストアで見る",
+    "buy.oliveyoung": "オリーブヤングで見る",
+    "buy.naver": "最安値を探す",
+    "buy.coupang": "クーパンで見る",
+    "buy.store": "販売元で見る",
+    "empty": "このカテゴリーの商品はまだありません。",
+    "routine.eyebrow": "冬の順番",
+    "routine.title": "5つの使い方。",
+    "routine.lead": "同じ製品でも、順番と量で結果が変わります。お客様にいつもお伝えしている順番です。",
+    "r1.title": "まずトナーで整える",
+    "r1.text": "レモンビタミントナーをコットンに取り、肌のキメを整えます。乾燥する日は同じトナーで3分パックをもう一度。",
+    "r2.title": "水分をひと塗り",
+    "r2.text": "顔から約30cm、アトバリア365 クリームミストをひと吹き。室内でつっぱるたびに重ねてください。",
+    "r3.title": "バリアはクリームで",
+    "r3.text": "頬と口元からアロエバリアクリームを薄く、最後に手のひらで押さえて仕上げます。",
+    "r4.title": "大切な日の前夜",
+    "r4.text": "グルタチオンフェイスフィルムを1〜3時間。翌朝のベースはダブルウェアを薄く何度も重ねます。",
+    "salon.eyebrow": "Myeongdong · since 2010",
+    "salon.title": "明洞13階、お一人だけのためのサロン。",
+    "salon.text": "ヘアストロークの眉からアイライン・リップブラッシング・頭皮SMPまで、17年・15,000件以上の手で施術します。カウンセリングでデザインと価格を一緒に決め、英語・日本語・中国語で対応します。",
+    "salon.addr": "明洞駅4番出口から徒歩2分 · 13F",
+    "salon.hours": "平日 10–21 · 土 10–20 · 日 休み",
+    "salon.lang": "KR · EN · JP · CN",
+    "salon.cta": "施術を予約する",
+    "salon.ctaSub": "カカオトーク · LINE · WhatsApp · Instagram DM",
+    "foot.tagline": "アートメイク · ソウル明洞 · 2010年から",
+    "foot.disc": "このページの製品は院長が個人的におすすめするもので、サロンでは販売していません。購入と配送は各販売元が行い、価格・内容・在庫は販売元の表示によります。",
+    "foot.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+  },
+  "zh": {
+    "meta.title": "院長推薦美妝好物 — JJ BEAUTY LAB 明洞",
+    "meta.desc": "明洞 JJ BEAUTY LAB 院長親自挑選的五件冬季乾燥肌必備品：AESTURA 乳霜噴霧、House of B 穀胱甘肽面膜貼、雅詩蘭黛 Double Wear、glow 檸檬維他命化妝水與蘆薈屏障乳霜。",
+    "skip": "跳至內容",
+    "brand.thin": "院長推薦 · 明洞",
+    "nav.home": "官方網站 · 預約療程",
+    "hero.eyebrow": "院長推薦 · 冬季乾燥肌",
+    "hero.title": "給冬季乾燥肌，<br><em>院長親自</em>挑選的五件。",
+    "hero.lead": "在明洞十七年，用照顧施術前肌膚的這雙手挑出來的產品。只收錄我真正會用的：施術前把膚況拉起來，施術後安撫變得敏感的肌膚。",
+    "hero.note": "購買連結通往各品牌官方商城或 Olive Young。價格與庫存以賣場為準，可能變動。",
+    "hero.since": "17 yrs",
+    "hero.sinceSub": "15,000 次以上施術<br>首爾明洞<br>2010 年起",
+    "filter.label": "分類",
+    "filter.all": "全部",
+    "card.director": "院長的話",
+    "card.price": "價格帶",
+    "card.priceNote": "以賣場為準",
+    "buy.official": "官方商城",
+    "buy.oliveyoung": "Olive Young",
+    "buy.naver": "搜尋最低價",
+    "buy.coupang": "Coupang",
+    "buy.store": "前往賣場",
+    "empty": "此分類尚無商品。",
+    "routine.eyebrow": "冬季順序",
+    "routine.title": "這五件怎麼用。",
+    "routine.lead": "同樣的產品，順序與用量不同，結果也不同。這是我總是告訴客人的順序。",
+    "r1.title": "先用化妝水整理",
+    "r1.text": "以化妝棉沾取檸檬維他命化妝水擦拭肌膚。乾燥的日子，再用同款化妝水濕敷三分鐘。",
+    "r2.title": "補上一層水分",
+    "r2.text": "距離臉部約 30 公分，噴上 AESTURA 乳霜噴霧。室內感到緊繃時就再補噴。",
+    "r3.title": "用乳霜封住屏障",
+    "r3.text": "從兩頰與嘴角開始薄塗蘆薈屏障乳霜，最後以手掌輕壓收尾。",
+    "r4.title": "重要日子的前一晚",
+    "r4.text": "穀胱甘肽面膜貼敷一至三小時。隔天早晨底妝用 Double Wear 薄薄疊擦數次。",
+    "salon.eyebrow": "Myeongdong · since 2010",
+    "salon.title": "明洞十三樓，一次只服務一位的沙龍。",
+    "salon.text": "從絲霧眉到眼線、唇部暈染、頭皮 SMP，十七年、超過一萬五千次施術的雙手。諮詢時一起決定設計與價格，可用英文、日文、中文溝通。",
+    "salon.addr": "明洞站 4 號出口步行 2 分鐘 · 13F",
+    "salon.hours": "平日 10–21 · 週六 10–20 · 週日休息",
+    "salon.lang": "KR · EN · JP · CN",
+    "salon.cta": "預約療程",
+    "salon.ctaSub": "KakaoTalk · LINE · WhatsApp · Instagram DM",
+    "foot.tagline": "半永久化妝 · 首爾明洞 · 2010 年起",
+    "foot.disc": "本頁商品為院長個人推薦，沙龍並不販售。購買與配送由各賣場處理，價格、內容與庫存以其標示為準。",
+    "foot.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+  }
+}
+</script>
+
+<script src="data/products.js"></script>
+<script>
+(function () {
+  var I18N = JSON.parse(document.getElementById("i18n-data").textContent);
+  var LANG_ATTR = { ko: "ko", en: "en", ja: "ja", zh: "zh-Hant" };
+  var ORDER = ["ko", "en", "ja", "zh"];
+  var DATA = window.JJ_PICKS || { categories: [], products: [] };
+  var lang = "ko";
+  var filter = "all";
+
+  function t(key) {
+    var d = I18N[lang] || I18N.ko;
+    return d[key] != null ? d[key] : (I18N.ko[key] != null ? I18N.ko[key] : key);
+  }
+  function pick(obj) {
+    if (!obj) return "";
+    return obj[lang] != null ? obj[lang] : (obj.ko != null ? obj.ko : "");
+  }
+  function buyLabel(type) {
+    if (type === "coupang") return t("buy.coupang");
+    if (type === "naver") return t("buy.naver");
+    if (type === "oliveyoung") return t("buy.oliveyoung");
+    if (type === "official") return t("buy.official");
+    return t("buy.store");
+  }
+  function catLabel(id) {
+    for (var i = 0; i < DATA.categories.length; i++) {
+      if (DATA.categories[i].id === id) return pick(DATA.categories[i].label);
+    }
+    return "";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+
+  function renderFilters() {
+    var box = document.getElementById("filter-buttons");
+    var html = '<button type="button" data-cat="all" aria-pressed="' + (filter === "all") + '">' + esc(t("filter.all")) + "</button>";
+    DATA.categories.forEach(function (c) {
+      html += '<button type="button" data-cat="' + esc(c.id) + '" aria-pressed="' + (filter === c.id) + '">' + esc(pick(c.label)) + "</button>";
+    });
+    box.innerHTML = html;
+    box.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        filter = b.getAttribute("data-cat");
+        renderFilters();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById("product-grid");
+    var list = DATA.products.filter(function (p) {
+      return filter === "all" || p.category === filter;
+    });
+    if (!list.length) {
+      grid.innerHTML = '<p class="empty">' + esc(t("empty")) + "</p>";
+      return;
+    }
+    grid.innerHTML = list.map(function (p) {
+      var links = (p.links || []).slice().sort(function (a, b) {
+        return (a.type === "coupang" ? -1 : 0) - (b.type === "coupang" ? -1 : 0);
+      });
+      var primary = links[0];
+      var second = links[1];
+      var tags = (pick(p.tags) || []).map(function (x) {
+        return "<li>" + esc(x) + "</li>";
+      }).join("");
+      var buy = "";
+      if (primary) {
+        buy += '<a class="p-buy" href="' + esc(primary.url) + '" target="_blank" rel="noopener">' +
+          esc(buyLabel(primary.type)) + '<span aria-hidden="true">↗</span></a>';
+      }
+      if (second) {
+        buy += '<a class="p-alt" href="' + esc(second.url) + '" target="_blank" rel="noopener">' +
+          esc(buyLabel(second.type)) + '<span aria-hidden="true">↗</span></a>';
+      }
+      if (p.search && p.search.naver) {
+        buy += '<a class="p-alt" href="https://search.shopping.naver.com/search/all?query=' +
+          encodeURIComponent(p.search.naver) + '" target="_blank" rel="noopener">' +
+          esc(t("buy.naver")) + '<span aria-hidden="true">↗</span></a>';
+      }
+      var brand = esc(p.brand) + (p.brandKo && lang === "ko" ? ' <span style="color:var(--muted);letter-spacing:.04em;text-transform:none">' + esc(p.brandKo) + "</span>" : "");
+      return '' +
+        '<article class="p-card" id="' + esc(p.id) + '">' +
+          '<div class="p-media">' +
+            '<span class="p-cat">' + esc(catLabel(p.category)) + "</span>" +
+            '<img src="' + esc(p.image) + '" alt="' + esc(p.brand + " " + pick(p.name)) + '" loading="lazy" width="800" height="1000">' +
+          "</div>" +
+          '<div class="p-body">' +
+            '<div class="p-brand"><b>' + brand + "</b><span>" + esc(p.size || "") + "</span></div>" +
+            '<h2 class="p-name">' + esc(pick(p.name)) + "</h2>" +
+            (tags ? '<ul class="p-tags">' + tags + "</ul>" : "") +
+            '<div class="p-comment"><span class="who">' + esc(t("card.director")) + "</span><p>" + esc(pick(p.comment)) + "</p></div>" +
+            '<p class="p-price">' + esc(t("card.price")) + " <b>" + esc(pick(p.priceHint)) + "</b> · " + esc(t("card.priceNote")) + "</p>" +
+            '<div class="p-links">' + buy + "</div>" +
+          "</div>" +
+        "</article>";
+    }).join("");
+  }
+
+  function apply(next) {
+    lang = next;
+    var d = I18N[lang] || I18N.ko;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = d[el.getAttribute("data-i18n")];
+      if (v == null) return;
+      if (el.hasAttribute("data-i18n-html")) el.innerHTML = v; else el.textContent = v;
+    });
+    if (d["meta.title"]) document.title = d["meta.title"];
+    var md = document.querySelector('meta[name="description"]');
+    if (md && d["meta.desc"]) md.setAttribute("content", d["meta.desc"]);
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og && d["meta.title"]) og.setAttribute("content", d["meta.title"]);
+    document.documentElement.setAttribute("lang", LANG_ATTR[lang] || "ko");
+    ORDER.forEach(function (l) {
+      var b = document.querySelector('.langs button[data-lang="' + l + '"]');
+      if (b) b.setAttribute("aria-pressed", l === lang ? "true" : "false");
+    });
+    try { window.localStorage.setItem("jjb-lang", lang); } catch (e) {}
+    renderFilters();
+    renderGrid();
+  }
+
+  function detect() {
+    var q = new URLSearchParams(window.location.search).get("lang");
+    if (q && I18N[q]) return q;
+    var saved = null;
+    try { saved = window.localStorage.getItem("jjb-lang"); } catch (e) {}
+    if (saved && I18N[saved]) return saved;
+    return "ko";
+  }
+
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+  });
+
+  apply(detect());
+})();
+</script>
+</body>
+</html>
