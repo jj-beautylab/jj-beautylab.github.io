@@ -364,6 +364,11 @@
   .why .wrap{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,5vw,70px);align-items:start}
   .why-intro{position:sticky;top:104px}
   .why-note{margin:26px 0 0;font-size:12px;line-height:1.9;color:rgba(239,232,218,.62)}
+  .why-portraits{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,12px);margin:clamp(24px,3.2vw,34px) 0 0}
+  .why-portraits figure{margin:0;position:relative;background:var(--cream-deep);overflow:hidden}
+  .why-portraits figure::after{content:"";position:absolute;inset:0;border:1px solid rgba(214,195,156,.34);pointer-events:none}
+  .why-portraits img{width:100%;height:auto;display:block}
+  .why-portrait-cap{margin:14px 0 0;padding-top:11px;border-top:1px solid rgba(239,232,218,.18);font-size:9.5px;line-height:1.7;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
   .why-list{border-top:1px solid rgba(239,232,218,.18)}
   .why-item{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid rgba(239,232,218,.18)}
   .why-item .n{font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.2em;color:var(--gold-soft);padding-top:7px}
@@ -936,6 +941,15 @@
         <p class="eyebrow" data-i18n="why.eyebrow">Why JJ BEAUTY LAB</p>
         <h2 data-i18n="why.title" data-i18n-html>Seventeen years of hands that know the face.</h2>
         <p class="why-note" data-i18n="why.note">One director, one guest at a time — consultation, design and procedure all done by the same hands.</p>
+        <div class="why-portraits reveal">
+          <figure>
+            <img src="assets/director-portrait-1.jpg" width="1365" height="2048" alt="Director Lee Jin-mok standing in an ivory dress — portrait at JJ BEAUTY LAB, Myeongdong" data-i18n-alt="dir1.alt" loading="lazy" decoding="async">
+          </figure>
+          <figure>
+            <img src="assets/director-portrait-2.jpg" width="1371" height="2048" alt="Close-up portrait of Director Lee Jin-mok, hands resting at her chest" data-i18n-alt="dir2.alt" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <p class="why-portrait-cap reveal" data-i18n="dir.cap">Lee Jin-mok, director — JJ BEAUTY LAB, Myeongdong</p>
       </div>
       <div class="why-list">
         <div class="why-item reveal">
@@ -1229,6 +1243,9 @@
     "why.eyebrow": "Why JJ BEAUTY LAB",
     "why.title": "Seventeen years of hands that know the face.",
     "why.note": "One director, one guest at a time — consultation, design and procedure all done by the same hands.",
+    "dir1.alt": "Director Lee Jin-mok standing in an ivory dress — portrait at JJ BEAUTY LAB, Myeongdong",
+    "dir2.alt": "Close-up portrait of Director Lee Jin-mok, hands resting at her chest",
+    "dir.cap": "Lee Jin-mok, director — JJ BEAUTY LAB, Myeongdong",
     "w1t": "17 years, 15,000 treatments",
     "w1d": "Semi-permanent makeup since 2010 — more than fifteen thousand treatments across brows, liner, lips, hairline and scalp, refined by daily work.",
     "w2t": "Art-makeup centre director in China",
@@ -1434,6 +1451,9 @@
     "why.eyebrow": "JJ BEAUTY LABが選ばれる理由",
     "why.title": "顔を知る手が、17年。",
     "why.note": "院長ひとり、お客様ひとりずつ。カウンセリングもデザインも施術も、同じ手で行います。",
+    "dir1.alt": "アイボリーのドレスで立つ院長 李進牧（イ・ジンモク）の全身ポートレート",
+    "dir2.alt": "両手を胸の前で重ねた院長 李進牧（イ・ジンモク）のクローズアップ",
+    "dir.cap": "院長 李進牧（イ・ジンモク）— JJ BEAUTY LAB、明洞",
     "w1t": "17年、1万5千件",
     "w1d": "2010年からアートメイク一筋。眉・アイライン・唇・ヘアライン・頭皮を、1万5千件を超える施術で毎日磨いてきました。",
     "w2t": "中国大手形成外科グループのセンター長",
@@ -1639,6 +1659,9 @@
     "why.eyebrow": "為什麼選擇 JJ BEAUTY LAB",
     "why.title": "17年，懂臉的一雙手。",
     "why.note": "一位院長、一次只服務一位客人。諮詢、設計與施作，全由同一雙手完成。",
+    "dir1.alt": "身穿象牙色洋裝站立的院長李進牧全身照",
+    "dir2.alt": "雙手輕放胸前的院長李進牧特寫照",
+    "dir.cap": "院長 李進牧 — JJ BEAUTY LAB，明洞",
     "w1t": "17年，一萬五千件",
     "w1d": "自2010年起專注半永久化妝，眉、眼線、唇、髮際線與頭皮，累積逾一萬五千件施術。",
     "w2t": "中國大型整形醫院集團藝術中心主任",
@@ -1844,6 +1867,9 @@
     "why.eyebrow": "제이제이뷰티랩인 이유",
     "why.title": "얼굴을 아는 손, 17년.",
     "why.note": "원장 한 사람, 손님 한 분씩. 상담도 디자인도 시술도 같은 손으로 합니다.",
+    "dir1.alt": "아이보리 원피스를 입고 선 대표 원장 이진목의 전신 인물 사진",
+    "dir2.alt": "두 손을 가슴 앞에 모은 대표 원장 이진목의 클로즈업 인물 사진",
+    "dir.cap": "대표 원장 이진목 — 제이제이뷰티랩, 명동",
     "w1t": "17년, 1만 5천 건",
     "w1d": "2010년부터 반영구화장 한 길. 눈썹·아이라인·입술·헤어라인·두피를 1만 5천 건이 넘는 시술로 매일 다져 왔습니다.",
     "w2t": "중국 대형 성형병원 아트메이크 센터장",
