@@ -77,7 +77,7 @@ window.JJ_PICKS = {
       category: "winter-dry",
       brand: "House of B",
       brandKo: "하우스오브비",
-      size: "1매 / 3매 / 4매 구성",
+      size: { ko: "1매 / 3매 / 4매 구성", en: "1, 3 or 4 sheets", ja: "1枚 / 3枚 / 4枚", zh: "1入 / 3入 / 4入" },
       image: "assets/houseofb-glutathione-face-film.jpg",
       name: {
         ko: "글루타치온 페이스 필름 마스크팩",

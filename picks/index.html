@@ -659,7 +659,7 @@
             '<img src="' + esc(p.image) + '" alt="' + esc(p.brand + " " + pick(p.name)) + '" loading="lazy" width="800" height="1000">' +
           "</div>" +
           '<div class="p-body">' +
-            '<div class="p-brand"><b>' + brand + "</b><span>" + esc(p.size || "") + "</span></div>" +
+            '<div class="p-brand"><b>' + brand + "</b><span>" + esc(typeof p.size === "string" ? p.size : pick(p.size)) + "</span></div>" +
             '<h2 class="p-name">' + esc(pick(p.name)) + "</h2>" +
             (tags ? '<ul class="p-tags">' + tags + "</ul>" : "") +
             '<div class="p-comment"><span class="who">' + esc(t("card.director")) + "</span><p>" + esc(pick(p.comment)) + "</p></div>" +
