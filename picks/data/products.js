@@ -133,7 +133,8 @@ window.JJ_PICKS = {
         zh: "冬天底妝浮起時，薄薄分層疊擦的粉底。服貼度高，乾燥起屑的兩頰也能較為平滑。1N1 是明亮的自然色調，相對好駕馭。"
       },
       links: [
-        { type: "oliveyoung", url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000247177" }
+        { type: "oliveyoung", url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000247177" },
+        { type: "kurly", url: "https://www.kurly.com/goods/1001976165" }
         /* 브랜드 공식몰(esteelauder.co.kr)은 자동 접속을 막아 두어 링크 확인이 안 돼 넣지 않았습니다.
            필요하면 { type: "official", url: "https://www.esteelauder.co.kr/products/26415/product-catalog/makeup/makeup-collections/double-wear" } 를 추가하세요. */
       ],
