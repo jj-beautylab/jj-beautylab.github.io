@@ -339,13 +339,8 @@
 
   /* ---------- career ---------- */
   .career{background:linear-gradient(180deg,rgba(239,232,219,.5),rgba(246,242,234,0))}
-  .stats{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,3vw,28px);
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:clamp(20px,3vw,30px) 0;margin:0 0 clamp(30px,4vw,46px);
-  }
-  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1;color:var(--ink)}
-  .stat span{display:block;margin-top:8px;font-size:10.5px;line-height:1.6;letter-spacing:.04em;color:var(--muted)}
+  .career-head{margin:0 0 clamp(18px,2.6vw,28px)}
+  .career-head h2{margin:0}
   .career-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,14px)}
   .career-grid figure{margin:0;min-width:0}
   .career-thumb{display:block;width:100%;margin:0;padding:0;border:0;background:var(--cream-deep);position:relative;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;font:inherit;color:inherit}
@@ -525,7 +520,6 @@
     .faq-grid{gap:26px}
     .visit .wrap{gap:34px}
     .gallery{grid-template-columns:repeat(2,1fr)}
-    .stats{grid-template-columns:repeat(2,1fr);gap:20px}
   }
   @media (max-width:760px){
     .career-grid{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -540,6 +534,11 @@
       border-top:1px solid rgba(36,32,25,.10);padding:7px 0 0;font-size:10px;
     }
     .picks-m .ar{display:inline;color:var(--gold);font-size:11px;line-height:1}
+    /* the five career notes fit one phone screen */
+    .why-item{grid-template-columns:24px 1fr;gap:9px;padding:10px 0}
+    .why-item .n{font-size:8px;letter-spacing:.14em;padding-top:3px}
+    .why-item h3{font-size:15px;line-height:1.3;margin:0 0 3px}
+    .why-item p{font-size:12px;line-height:1.52}
   }
   @media (max-width:560px){
     .bar{min-height:62px;height:auto;gap:8px}
@@ -678,7 +677,7 @@
         </div>
       </div>
 
-      <div class="gallery reveal">
+      <div class="gallery">
         <figure data-cat="brow">
           <img src="assets/r-brow-01.jpg" width="1200" height="1600" alt="Hairstroke brows before and after" loading="lazy">
           <figcaption data-i18n="cap.b1">Hairstroke · before and after</figcaption>
@@ -879,19 +878,9 @@
 
   <section class="sec career" id="career">
     <div class="wrap">
-      <div class="head-split wide">
-        <div class="reveal">
-          <p class="eyebrow" data-i18n="career.eyebrow">Media &amp; career</p>
-          <h2 data-i18n="career.title" data-i18n-html>Seventeen years,<br>and the record of them.</h2>
-        </div>
-        <p class="lead reveal" data-i18n="career.lead">From special-effects makeup and a nurse assistant's licence to the art-makeup centre of a Chinese plastic-surgery hospital group — and three features on Xinhua's Chongqing channel in 2016.</p>
-      </div>
-
-      <div class="stats reveal">
-        <div class="stat"><b data-i18n="st1n">2010</b><span data-i18n="st1l">Opened in Incheon</span></div>
-        <div class="stat"><b data-i18n="st2n">15,000+</b><span data-i18n="st2l">Treatments in 17 years</span></div>
-        <div class="stat"><b data-i18n="st3n">6 yrs</b><span data-i18n="st3l">Huamei · Mylike centre director, China</span></div>
-        <div class="stat"><b data-i18n="st4n">2024</b><span data-i18n="st4l">Moved to Myeongdong</span></div>
+      <div class="career-head reveal">
+        <p class="eyebrow" data-i18n="career.eyebrow">Media &amp; career</p>
+        <h2 data-i18n="career.title" data-i18n-html>Seventeen years,<br>and the record of them.</h2>
       </div>
 
       <div class="career-grid">
@@ -1190,11 +1179,6 @@
     "cap.s14": "Hairline · healed, with a client's review",
     "career.eyebrow": "Media & career",
     "career.title": "Seventeen years,<br>and the record of them.",
-    "career.lead": "Film and special-effects makeup major, a nurse assistant's licence, a studio opened in Incheon in 2010, six years as art-makeup centre director for the Huamei and Mylike hospital groups in China — and since 2024, this room above Myeongdong.",
-    "st1l": "Opened in Incheon",
-    "st2l": "Treatments in 17 years",
-    "st3l": "Huamei · Mylike centre director, China",
-    "st4l": "Moved to Myeongdong",
     "c1.t": "Chongqing Huamei · 20th anniversary",
     "c1.d": "The Huamei team on stage at the 20th-anniversary gala, held with Lang Lang's music-sharing event.",
     "c5.t": "Huamei · VIP Gala",
@@ -1277,11 +1261,7 @@
     "ch.call": "Call the studio",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "Semi-permanent makeup · Myeongdong, Seoul · since 2010",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "st1n": "2010",
-    "st2n": "15,000+",
-    "st3n": "6 yrs",
-    "st4n": "2024"
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
   },
   "ja": {
     "meta.title": "JJ BEAUTY LAB｜明洞のアートメイク（ソウル）",
@@ -1366,11 +1346,6 @@
     "cap.s14": "女性ヘアラインの経過・お客様の声",
     "career.eyebrow": "メディア・経歴",
     "career.title": "17年と、<br>その記録。",
-    "career.lead": "映画・特殊メイク専攻、看護助手資格。2010年に仁川でサロンを開業し、中国の華美（HUAMEI）・美莱（Mylike）整形外科グループで6年間アートメイクセンター長を務めました。2024年から、明洞のこのスタジオに。",
-    "st1l": "仁川で開業",
-    "st2l": "17年間の施術件数",
-    "st3l": "華美・美莱 アートメイクセンター長（中国）",
-    "st4l": "明洞へ移転",
     "c1.t": "重慶華美・20周年",
     "c1.d": "華美チームと登壇した20周年記念式典（郎朗ミュージックシェア会）。",
     "c5.t": "華美・VIP盛典",
@@ -1453,11 +1428,7 @@
     "ch.call": "お電話",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "アートメイク · 明洞・ソウル · 2010年から",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "st1n": "2010",
-    "st2n": "15,000+",
-    "st3n": "6年",
-    "st4n": "2024"
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
   },
   "zh": {
     "meta.title": "JJ BEAUTY LAB｜首爾明洞半永久化妝",
@@ -1542,11 +1513,6 @@
     "cap.s14": "女士髮際線定色後・客人回饋",
     "career.eyebrow": "媒體與經歷",
     "career.title": "17年，<br>以及這些紀錄。",
-    "career.lead": "電影與特效化妝科系出身，具護理助理執照。2010年在仁川開業，其後在中國華美（HUAMEI）與美萊（Mylike）整形醫院集團擔任藝術中心主任六年。2024年起，在明洞這間工作室。",
-    "st1l": "在仁川開業",
-    "st2l": "17年來施作件數",
-    "st3l": "中國華美・美萊藝術中心主任",
-    "st4l": "遷至明洞",
     "c1.t": "重慶華美・20週年",
     "c1.d": "與華美團隊一同出席20週年慶典（郎朗音樂分享會）。",
     "c5.t": "華美・VIP盛典",
@@ -1629,11 +1595,7 @@
     "ch.call": "電話預約",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "半永久化妝 · 首爾明洞 · 2010年起",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "st1n": "2010",
-    "st2n": "15,000+",
-    "st3n": "6年",
-    "st4n": "2024"
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
   },
   "ko": {
     "meta.title": "제이제이뷰티랩 JJ BEAUTY LAB｜명동 반영구화장",
@@ -1718,11 +1680,6 @@
     "cap.s14": "여성 헤어라인 경과 · 실제 고객 후기",
     "career.eyebrow": "미디어 · 경력",
     "career.title": "17년,<br>그리고 그 기록.",
-    "career.lead": "영화·특수분장을 전공하고 간호조무사 자격을 가졌습니다. 2010년 인천에서 반영구화장 전문샵을 열었고, 중국 화메이(HUAMEI)·마이라이(Mylike) 성형병원에서 6년간 아트메이크 센터장으로 일했습니다. 2024년부터 이 명동 작업실에서.",
-    "st1l": "인천에서 오픈",
-    "st2l": "17년간 시술 건수",
-    "st3l": "중국 화메이·마이라이 센터장",
-    "st4l": "명동으로 이전",
     "c1.t": "충칭 화메이 · 20주년",
     "c1.d": "20주년 기념 행사(랑랑 음악 공유회)에 화메이 팀과 함께 선 무대.",
     "c5.t": "화메이 · VIP 성전",
@@ -1805,11 +1762,7 @@
     "ch.call": "전화 예약",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "반영구화장 · 서울 명동 · 2010년부터",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "st1n": "2010",
-    "st2n": "15,000+",
-    "st3n": "6년",
-    "st4n": "2024"
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
   }
 }
 </script>
@@ -2097,7 +2050,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   } else {
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
