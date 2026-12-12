@@ -15,6 +15,8 @@
                            (type 은 coupang / naver / official / store / oliveyoung 중 아무거나,
                             버튼 이름은 index.html 의 i18n "buy.*" 문구를 따릅니다)
    · 검색 링크           : search.naver 에 검색어만 적으면 네이버쇼핑 최저가 검색으로 연결됩니다.
+   · 이미지 초점          : 카드 사진은 정사각형(1:1)으로 잘립니다. 제품이 잘리면
+                           imgPos 로 보이는 위치를 조정합니다. (예: "50% 20%" — 위쪽 기준)
    · 가격                : priceHint 는 "2만원대"처럼 범위로만 적습니다(판매처마다 달라서).
    ===================================================================== */
 
@@ -45,6 +47,7 @@ window.JJ_PICKS = {
       brandKo: "에스트라",
       size: "120 ml",
       image: "assets/aestura-atobarrier365-cream-mist.jpg",
+      imgPos: "50% 48%",
       name: {
         ko: "아토베리어365 크림미스트",
         en: "Atobarrier365 Cream Mist",
@@ -79,6 +82,7 @@ window.JJ_PICKS = {
       brandKo: "하우스오브비",
       size: { ko: "1매 / 3매 / 4매 구성", en: "1, 3 or 4 sheets", ja: "1枚 / 3枚 / 4枚", zh: "1入 / 3入 / 4入" },
       image: "assets/houseofb-glutathione-face-film.jpg",
+      imgPos: "50% 8%",
       name: {
         ko: "글루타치온 페이스 필름 마스크팩",
         en: "Glutathione Face Film Mask",
@@ -113,6 +117,7 @@ window.JJ_PICKS = {
       brandKo: "에스티로더",
       size: "30 ml · 1N1 Ivory Nude",
       image: "assets/estee-lauder-double-wear-1n1.jpg",
+      imgPos: "50% 50%",
       name: {
         ko: "더블웨어 스테이인플레이스 파운데이션",
         en: "Double Wear Stay-in-Place Foundation",
@@ -149,6 +154,7 @@ window.JJ_PICKS = {
       brandKo: "글로우",
       size: "300 ml",
       image: "assets/glow-lemon-vitamin-toner.jpg",
+      imgPos: "50% 29%",
       name: {
         ko: "레몬 비타민 토너",
         en: "Lemon Vitamin Toner",
@@ -183,6 +189,7 @@ window.JJ_PICKS = {
       brandKo: "글로우",
       size: "50 ml",
       image: "assets/glow-aloe-barrier-support-cream.jpg",
+      imgPos: "50% 50%",
       name: {
         ko: "알로에 배리어 서포트 크림",
         en: "Aloe Barrier Support Moisturizer",
