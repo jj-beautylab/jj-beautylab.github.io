@@ -382,14 +382,11 @@
   .career-grid figcaption{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--ink-soft)}
   .career-grid figcaption b{display:block;font-weight:400;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
   .career-grid figcaption span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .career-press{display:grid;grid-template-columns:clamp(112px,13vw,150px) minmax(0,1fr);gap:clamp(14px,1.7vw,22px);align-items:start;margin:clamp(16px,2.2vw,24px) 0 0;padding:clamp(12px,1.5vw,16px);border-left:2px solid var(--gold-soft);background:rgba(239,232,219,.55)}
+  .career-press{display:grid;grid-template-columns:clamp(112px,13vw,150px) minmax(0,1fr);gap:clamp(14px,1.7vw,22px);align-items:center;margin:clamp(16px,2.2vw,24px) 0 0;padding:clamp(12px,1.5vw,16px);border-left:2px solid var(--gold-soft);background:rgba(239,232,219,.55)}
   .career-press__thumb{width:100%;aspect-ratio:4/3}
   .career-press figcaption{margin:0;min-width:0}
   .career-press figcaption b{display:block;font-weight:400;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
   .career-press figcaption span{display:block;font-size:11.5px;line-height:1.65;color:var(--ink-soft)}
-  .career-press q{display:block;margin:9px 0 0;padding-top:9px;border-top:1px solid rgba(36,32,25,.10);font-family:var(--serif);font-size:clamp(13px,1.3vw,15.5px);line-height:1.62;color:var(--ink)}
-  .career-press q::before{content:"“"}
-  .career-press q::after{content:"”"}
 
   /* ---------- photo lightbox ---------- */
   .lightbox{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:clamp(14px,3vw,36px);background:rgba(18,15,11,.95);opacity:0;visibility:hidden;transition:opacity .26s ease,visibility .26s ease}
@@ -399,9 +396,6 @@
   .lightbox__fig figcaption{max-width:62ch;text-align:center;color:rgba(243,236,223,.88);font-size:12px;line-height:1.7}
   .lightbox__fig figcaption b{display:block;font-weight:400;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:5px}
   .lightbox__fig figcaption span{display:block}
-  .lightbox__fig figcaption q{display:block;margin:9px 0 0;font-family:var(--serif);font-size:13.5px;line-height:1.65;color:rgba(243,236,223,.95)}
-  .lightbox__fig figcaption q::before{content:"“"}
-  .lightbox__fig figcaption q::after{content:"”"}
   .lightbox__count{font-size:9.5px;letter-spacing:.18em;color:rgba(243,236,223,.5)}
   .lightbox__bar{display:flex;align-items:center;justify-content:center;gap:18px}
   .lightbox button{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(243,236,223,.3);background:rgba(0,0,0,.32);color:#F3ECDF;cursor:pointer;transition:background .2s ease,border-color .2s ease}
@@ -559,7 +553,6 @@
     .career-grid figcaption{font-size:10.5px;line-height:1.5}
     .career-press{grid-template-columns:clamp(84px,22vw,108px) minmax(0,1fr);gap:12px;padding:12px}
     .career-press figcaption span{font-size:10.5px;line-height:1.55}
-    .career-press q{font-size:12.5px;margin-top:8px;padding-top:8px}
     .lightbox__fig img{max-width:92vw;max-height:68vh}
   }
   @media (max-width:620px){
@@ -1061,8 +1054,7 @@
         </button>
         <figcaption>
           <b data-i18n="c4.t">Xinhua, Chongqing · 2016</b>
-          <span data-i18n="c4.d">Three articles across 2016 on cq.xinhuanet.com introduced the Korean semi-permanent master — January, March and July.</span>
-          <q data-i18n="c4.q">The Korean semi-permanent expert, Professor Lee Jin-mok, will do my eyeliner herself — this is the photo from our consultation.</q>
+          <span data-i18n="c4.d">Korean semi-permanent makeup master featured multiple times on China's state media Xinhuanet (cq.xinhuanet.com).</span>
         </figcaption>
       </figure>
     </div>
@@ -1345,8 +1337,7 @@
     "c3.t": "Huamei · eyeliner design",
     "c3.d": "The eyeliner line drawn before the procedure, as a Chinese clinic feature published it.",
     "c4.t": "Xinhua, Chongqing · 2016",
-    "c4.d": "Three 2016 articles on cq.xinhuanet.com introduced the Korean semi-permanent master.",
-    "c4.q": "The Korean semi-permanent expert, Professor Lee Jin-mok, will do my eyeliner herself — this is the photo from our consultation.",
+    "c4.d": "Korean semi-permanent makeup master featured multiple times on China's state media Xinhuanet (cq.xinhuanet.com).",
     "c6.t": "Huamei · commemorative photo",
     "c6.d": "With a well-known singer and Huamei staff at the event (director on the right).",
     "c7.t": "Huamei · brow design on stage",
@@ -1563,8 +1554,7 @@
     "c3.t": "華美・アイラインのデザイン",
     "c3.d": "施術前のアイラインデザイン。中国のクリニック記事より。",
     "c4.t": "新華網・重慶／2016",
-    "c4.d": "2016年に cq.xinhuanet.com が三度紹介した韓国アートメイク講師。",
-    "c4.q": "韓国のアートメイク専門家、李進牧（イ・ジンモク）教授が私のアイラインを直接施術してくれます — これは術前カウンセリングの写真です。",
+    "c4.d": "中国国営メディア・新華網（cq.xinhuanet.com）で複数回紹介された韓国アートメイクマスター。",
     "c6.t": "華美・記念撮影",
     "c6.d": "イベントにて有名歌手・病院関係者と。右端が院長。",
     "c7.t": "華美・ステージでの眉デザイン",
@@ -1781,8 +1771,7 @@
     "c3.t": "華美・眼線設計",
     "c3.d": "施作前的半永久眼線設計，刊載於中國當地診所報導。",
     "c4.t": "新華網・重慶／2016",
-    "c4.d": "2016年 cq.xinhuanet.com 三度介紹這位韓國半永久講師。",
-    "c4.q": "韓國半永久紋繡專家李進牧教授要給我親自做半永久美瞳線哦，這是術前溝通的照片！",
+    "c4.d": "多次獲中國官方媒體新華網（cq.xinhuanet.com）專題報導的韓國半永久專家。",
     "c6.t": "華美・紀念合影",
     "c6.d": "活動現場與知名歌手及院方代表合影（右一為院長）。",
     "c7.t": "華美・舞台眉型設計",
@@ -1999,8 +1988,7 @@
     "c3.t": "화메이 · 아이라인 디자인",
     "c3.d": "시술 전 아이라인 디자인. 중국 현지 클리닉 기사에 실린 사진.",
     "c4.t": "신화망 · 충칭 / 2016",
-    "c4.d": "2016년 cq.xinhuanet.com이 세 차례 소개한 한국 반영구 마스터.",
-    "c4.q": "한국 반영구 문수 전문가 이진목 교수님이 제 아이라인을 직접 시술해 주신대요 — 이건 시술 전 상담 사진이에요!",
+    "c4.d": "중국 관영 매체 신화망(cq.xinhuanet.com)에 여러 차례 소개된 한국 반영구 마스터.",
     "c6.t": "화메이 · 기념 촬영",
     "c6.d": "행사 때 유명 가수·병원 관계자와 함께. 오른쪽이 원장.",
     "c7.t": "화메이 · 무대 눈썹 디자인",
