@@ -311,24 +311,23 @@
   }
   .filters button:hover{border-color:var(--gold);color:var(--gold)}
   .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px);grid-auto-flow:dense}
-  .gallery figure{margin:0;position:relative;overflow:hidden;background:var(--cream-deep);aspect-ratio:4/5}
-  .gallery figure.s{aspect-ratio:1/1}
-  .gallery figure.w{grid-column:span 2;aspect-ratio:4/3}
-  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
-  .gallery figure:hover img{transform:scale(1.035)}
+  /* masonry: balanced columns, every photo keeps its own ratio and is shown whole — no crop */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(10px,1.6vw,18px);align-items:start}
+  .gcol{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,18px);min-width:0}
+  .gallery figure{margin:0;position:relative;overflow:hidden}
+  .gallery img{width:100%;height:auto;display:block;object-fit:contain;transition:filter .6s ease}
+  .gallery figure:hover img{filter:brightness(1.03) saturate(1.04)}
+  /* the caption sits under the photo, never over the treated area */
   .gallery figcaption{
-    position:absolute;left:0;right:0;bottom:0;padding:30px 12px 11px;
-    font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;line-height:1.5;
-    background:linear-gradient(to top,rgba(20,17,12,.66),rgba(20,17,12,0));
+    padding:9px 2px 11px;
+    font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);line-height:1.5;
+    transition:color .4s ease;
   }
+  .gallery figure:hover figcaption{color:var(--gold)}
   .gallery figure[hidden]{display:none}
-  /* comparison plates: two photos on a cream mount, so the caption sits in ink on the mount */
-  .gallery figure.plate{background:var(--cream)}
-  .gallery figure.plate figcaption{background:none;color:var(--muted);padding:0 12px 12px}
-  .gallery figure.cta-tile{
+  .cta-tile{
     background:var(--ink);display:flex;align-items:center;justify-content:center;
-    grid-column:1/-1;aspect-ratio:auto;padding:clamp(26px,3.4vw,42px) clamp(20px,3vw,36px);
+    margin:0;padding:clamp(26px,3.4vw,42px) clamp(20px,3vw,36px);
   }
   .cta-tile a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;text-align:center;color:#F3ECDF}
   .cta-tile .cta-eyebrow{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
@@ -526,7 +525,6 @@
     .faq-grid{gap:26px}
     .visit .wrap{gap:34px}
     .gallery{grid-template-columns:repeat(2,1fr)}
-    .gallery figure.w{aspect-ratio:4/3}
     .stats{grid-template-columns:repeat(2,1fr);gap:20px}
   }
   @media (max-width:760px){
@@ -558,7 +556,6 @@
     .foot .right{text-align:left}
     .foot .right a,.foot .right button{margin:0 16px 0 0}
     .gallery{grid-template-columns:1fr}
-    .gallery figure.w{grid-column:span 1;aspect-ratio:4/3}
     .cta-tile a{flex-direction:column;gap:6px}
     .cta-tile .cta-arw{margin-top:2px}
   }
@@ -699,12 +696,12 @@
           <figcaption data-i18n="cap.b3">Hairstroke · design to healed</figcaption>
         </figure>
         <figure data-cat="brow">
-          <img src="assets/r-brow-04.jpg" width="1200" height="1600" alt="Hairstroke brows, healed" loading="lazy">
-          <figcaption data-i18n="cap.b4">Hairstroke · healed</figcaption>
+          <img src="assets/r-brow-04.jpg" width="1200" height="1600" alt="Hairstroke brows, before and immediately after the treatment" loading="lazy">
+          <figcaption data-i18n="cap.b4">Hairstroke brow · before &amp; immediately after</figcaption>
         </figure>
         <figure data-cat="brow">
-          <img src="assets/r-brow-06.jpg" width="1179" height="1466" alt="Hairstroke brows, healed, with the before photo inset" loading="lazy">
-          <figcaption data-i18n="cap.b6">Hairstroke · healed, before inset</figcaption>
+          <img src="assets/r-brow-06.jpg" width="1179" height="1466" alt="Hairstroke brows after healing, with the before photo at the top right" loading="lazy">
+          <figcaption data-i18n="cap.b6">Hairstroke brow · after healed (before top right)</figcaption>
         </figure>
         <figure data-cat="brow" class="s">
           <img src="assets/r-brow-07.jpg" width="1200" height="1200" alt="Natural brow, before and after" loading="lazy">
@@ -775,8 +772,8 @@
           <figcaption data-i18n="cap.s14">Hairline · healed, with a client's review</figcaption>
         </figure>
         <figure data-cat="men" class="s">
-          <img src="assets/r-men-01.jpg" width="1300" height="1300" alt="Men's natural brow in three stages" loading="lazy">
-          <figcaption data-i18n="cap.m1">Men's natural brow · three stages</figcaption>
+          <img src="assets/r-men-01.jpg" width="1300" height="1300" alt="Men's hairstroke scar cover in three stages — before the treatment and healed after peeling" loading="lazy">
+          <figcaption data-i18n="cap.m1">Men's hairstroke scar cover · before &amp; healed</figcaption>
         </figure>
         <figure data-cat="men">
           <img src="assets/r-men-03.jpg" width="907" height="1200" alt="Men's natural brow, before and after" loading="lazy">
@@ -826,14 +823,15 @@
           <img src="assets/r-line-04.jpg" width="900" height="1200" alt="Hairstroke brow and eyeliner on an overseas guest" loading="lazy">
           <figcaption data-i18n="cap.e4">Hairstroke brow &amp; eyeliner · overseas guest</figcaption>
         </figure>
-        <figure data-cat="cta" class="cta-tile">
-          <a href="https://www.instagram.com/jj_beautylab/" target="_blank" rel="noopener">
-            <span class="cta-eyebrow" data-i18n="ctaTile.eyebrow">More on Instagram</span>
-            <span class="cta-mark">@jj_beautylab</span>
-            <span class="cta-arw" aria-hidden="true">→</span>
-          </a>
-        </figure>
       </div>
+
+      <figure class="cta-tile reveal">
+        <a href="https://www.instagram.com/jj_beautylab/" target="_blank" rel="noopener">
+          <span class="cta-eyebrow" data-i18n="ctaTile.eyebrow">More on Instagram</span>
+          <span class="cta-mark">@jj_beautylab</span>
+          <span class="cta-arw" aria-hidden="true">→</span>
+        </a>
+      </figure>
       <p class="cap reveal" data-i18n="result.note">Photographs of individual guests, shared with their permission. Healed results vary with skin and aftercare.</p>
     </div>
   </section>
@@ -1156,14 +1154,14 @@
     "cap.b1": "Hairstroke · before and after",
     "cap.b2": "Hairstroke · heals softer",
     "cap.b3": "Hairstroke · design to healed",
-    "cap.b4": "Hairstroke · healed",
-    "cap.b6": "Hairstroke · healed, before inset",
+    "cap.b4": "Hairstroke brow · before & immediately after",
+    "cap.b6": "Hairstroke brow · after healed (before top right)",
     "cap.b7": "Natural brow · before and after",
     "cap.b8": "Combo brow · before and after",
     "cap.b9": "Hairstroke · close up, before and after",
     "cap.b5": "Hairstroke · line and shading",
     "ctaTile.eyebrow": "More on Instagram",
-    "cap.m1": "Men's natural brow · three stages",
+    "cap.m1": "Men's hairstroke scar cover · before & healed",
     "cap.m3": "Men's natural brow · before and after",
     "cap.l1": "Lip blush · healed colour",
     "cap.l2": "Lip blush · before and after",
@@ -1332,14 +1330,14 @@
     "cap.b1": "ヘアストローク・ビフォー/アフター",
     "cap.b2": "ヘアストローク・落ち着くとより自然",
     "cap.b3": "ヘアストローク・デザインから定着まで",
-    "cap.b4": "ヘアストローク・定着後",
-    "cap.b6": "ヘアストローク・定着後（左上ビフォー）",
+    "cap.b4": "ヘアストローク眉・施術前後（直後）",
+    "cap.b6": "ヘアストローク眉・定着後（右上ビフォー）",
     "cap.b7": "ナチュラル眉・ビフォー/アフター",
     "cap.b8": "コンボ眉・ビフォー/アフター",
     "cap.b9": "ヘアストローク・アップ（ビフォー/アフター）",
     "cap.b5": "ヘアストローク・ラインと陰影",
     "ctaTile.eyebrow": "Instagramでもっと見る",
-    "cap.m1": "メンズ自然眉・3段階",
+    "cap.m1": "男性ヘアストローク傷跡カバー・施術前・定着後",
     "cap.m3": "メンズ自然眉・ビフォー/アフター",
     "cap.l1": "リップブラッシュ・定着した色",
     "cap.l2": "リップブラッシュ・ビフォー/アフター",
@@ -1508,14 +1506,14 @@
     "cap.b1": "飄眉・Before / After",
     "cap.b2": "飄眉・定色後更自然",
     "cap.b3": "飄眉・從設計到定色",
-    "cap.b4": "飄眉・定色後",
-    "cap.b6": "飄眉・定色後（左上 Before）",
+    "cap.b4": "飄眉・術前與術後即時",
+    "cap.b6": "飄眉・脫痂後（右上為術前）",
     "cap.b7": "自然眉・Before / After",
     "cap.b8": "複合眉・Before / After",
     "cap.b9": "飄眉・特寫 Before / After",
     "cap.b5": "飄眉・線條與深淺",
     "ctaTile.eyebrow": "更多作品在 Instagram",
-    "cap.m1": "男士自然眉・三階段",
+    "cap.m1": "男士飄眉疤痕遮蓋・術前與脫痂後",
     "cap.m3": "男士自然眉・Before / After",
     "cap.l1": "粉霧唇・定色後的顏色",
     "cap.l2": "粉霧唇・Before / After",
@@ -1684,14 +1682,14 @@
     "cap.b1": "헤어스트록 · 비포/애프터",
     "cap.b2": "헤어스트록 · 자리 잡으면 더 자연스럽게",
     "cap.b3": "헤어스트록 · 디자인부터 자리 잡기까지",
-    "cap.b4": "헤어스트록 · 자리 잡은 후",
-    "cap.b6": "헤어스트록 · 자리 잡은 후(왼쪽 위 비포)",
+    "cap.b4": "헤어스트록 눈썹 · 비포/애프터 (시술 직후)",
+    "cap.b6": "헤어스트록 · 탈각 후 (오른쪽 위 비포)",
     "cap.b7": "자연눈썹 · 비포/애프터",
     "cap.b8": "콤보 눈썹 · 비포/애프터",
     "cap.b9": "헤어스트록 · 접사 비포/애프터",
     "cap.b5": "헤어스트록 · 선과 음영",
     "ctaTile.eyebrow": "인스타에서 더 보기",
-    "cap.m1": "남성 자연눈썹 · 3단계",
+    "cap.m1": "남성 헤어스트록 상처 커버 · 시술 전·탈각 후",
     "cap.m3": "남성 자연눈썹 · 비포/애프터",
     "cap.l1": "립 블러시 · 자리 잡은 색",
     "cap.l2": "립 블러시 · 비포/애프터",
@@ -2024,7 +2022,74 @@
       catBlocks.forEach(function (c) {
         c.classList.toggle("is-on", c.getAttribute("data-cat") === cat);
       });
+      galleryLayout();
     });
+  });
+
+  /* ---- gallery masonry: photos at their own ratio, columns kept level ---- */
+  var gallery = document.querySelector(".gallery");
+  var galleryFigures = Array.prototype.slice.call(document.querySelectorAll(".gallery figure"));
+  function galleryCols() {
+    var w = window.innerWidth || document.documentElement.clientWidth;
+    return w <= 560 ? 1 : (w <= 980 ? 2 : 3);
+  }
+  function galleryRatio(f) {
+    var im = f.querySelector("img");
+    if (!im) return 1;
+    var w = parseFloat(im.getAttribute("width")) || im.naturalWidth || 1;
+    var h = parseFloat(im.getAttribute("height")) || im.naturalHeight || 1;
+    return h / w;
+  }
+  function galleryLayout() {
+    if (!gallery) return;
+    var n = galleryCols(), cols = [], heights = [], i;
+    var gap = parseFloat(getComputedStyle(gallery).columnGap) || 18;
+    var colW = Math.max(1, (gallery.clientWidth - gap * (n - 1)) / n);
+    for (i = 0; i < n; i++) {
+      var c = document.createElement("div");
+      c.className = "gcol";
+      cols.push(c);
+      heights.push(0);
+    }
+    var off = [];
+    galleryFigures.forEach(function (f) {
+      if (f.hasAttribute("hidden")) { off.push(f); return; }
+      var k = 0;
+      for (i = 1; i < n; i++) { if (heights[i] < heights[k] - 0.5) k = i; }
+      cols[k].appendChild(f);
+      /* photo height plus its caption line and the gap below */
+      heights[k] += galleryRatio(f) * colW + 52;
+    });
+    /* even the bottoms out: carry photos from the tallest column to the shortest while that closes the gap */
+    for (var pass = 0; pass < 12; pass++) {
+      var hi = 0, lo = 0;
+      for (i = 1; i < n; i++) {
+        if (heights[i] > heights[hi]) hi = i;
+        if (heights[i] < heights[lo]) lo = i;
+      }
+      var diff = heights[hi] - heights[lo];
+      if (hi === lo || diff < 60) break;
+      var move = null, bestGap = diff;
+      Array.prototype.forEach.call(cols[hi].children, function (el) {
+        var gh = galleryRatio(el) * colW + 52;
+        var g2 = Math.abs((heights[hi] - gh) - (heights[lo] + gh));
+        if (g2 < bestGap - 1) { bestGap = g2; move = el; }
+      });
+      if (!move) break;
+      var mh = galleryRatio(move) * colW + 52;
+      cols[lo].appendChild(move);
+      heights[hi] -= mh;
+      heights[lo] += mh;
+    }
+    gallery.textContent = "";
+    cols.forEach(function (c) { gallery.appendChild(c); });
+    off.forEach(function (f) { gallery.appendChild(f); }); /* hidden ones stay for the filters */
+  }
+  galleryLayout();
+  var galleryResize;
+  window.addEventListener("resize", function () {
+    clearTimeout(galleryResize);
+    galleryResize = setTimeout(galleryLayout, 160);
   });
 
   if ("IntersectionObserver" in window) {
