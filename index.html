@@ -456,19 +456,18 @@
     transition:border-color .3s ease,color .3s ease,background .3s ease;
   }
   .chip:hover,.chip:focus-visible{border-color:var(--gold);color:var(--gold)}
-  /* guest review strip, under the map buttons */
-  .review-bar{margin-top:24px;padding-top:15px;border-top:1px solid var(--line)}
-  .rev-cap{margin:0 0 11px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-  .rev-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .rev{display:flex;flex-direction:column;gap:4px;padding:0 11px;border-left:1px solid var(--line)}
-  .rev:first-child{padding-left:0;border-left:0}
-  .rev-k{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .rev-k .ar{color:var(--gold);letter-spacing:0;font-size:9.5px;margin-left:1px}
-  .rev-v{font-size:12px;line-height:1.5;color:var(--ink-soft)}
-  a.rev{transition:color .3s ease}
-  a.rev:hover .rev-v,a.rev:focus-visible .rev-v{color:var(--gold)}
-  a.rev:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
-  .rev--plain{cursor:default}
+  /* guest review chips, under the map buttons — kept slim so the booking card follows straight away */
+  .review-bar{margin-top:13px}
+  .rev-cap{margin:0 0 7px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .rev-row{display:flex;flex-wrap:wrap;gap:6px}
+  .rev-chip{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid rgba(36,32,25,.18);
+    font-size:9.8px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;
+    transition:border-color .3s ease,color .3s ease;
+  }
+  a.rev-chip:hover,a.rev-chip:focus-visible{border-color:var(--gold);color:var(--gold)}
+  .rev-chip .ar{color:var(--gold);letter-spacing:0;font-size:10px}
+  .rev-chip--plain{background:rgba(239,232,219,.6);border-color:rgba(36,32,25,.1);cursor:default}
   .card{background:var(--ivory);border:1px solid rgba(36,32,25,.13);padding:clamp(26px,4vw,40px);box-shadow:0 24px 60px -46px rgba(36,32,25,.55)}
   .card h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,30px);margin:0 0 12px}
   .card p{margin:0 0 6px;font-size:14px;line-height:1.8;color:var(--ink-soft)}
@@ -551,7 +550,6 @@
     .hero-media .frame{inset:12px 0 0 12px}
     .hero .lead{max-width:48ch}
     .head-split,.head-split.wide,.faq-grid,.why .wrap,.visit .wrap{grid-template-columns:1fr}
-    .rev{padding:0 14px}
     .why-intro{position:static}
     .why .wrap{gap:34px}
     .faq-grid{gap:26px}
@@ -579,11 +577,6 @@
       border-top:1px solid rgba(36,32,25,.10);padding:7px 0 0;font-size:10px;
     }
     .picks-m .ar{display:inline;color:var(--gold);font-size:11px;line-height:1}
-    /* review strip: one clean row per platform on a phone */
-    .rev-row{grid-template-columns:1fr}
-    .rev{flex-direction:row;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0;border-left:0;border-top:1px solid var(--line)}
-    .rev:first-child{border-top:0;padding-top:0}
-    .rev-v{text-align:right}
   }
   @media (max-width:560px){
     .bar{min-height:62px;height:auto;gap:8px}
@@ -1137,20 +1130,11 @@
           <a class="chip" href="https://m.place.naver.com/place/1576900354/home" target="_blank" rel="noopener"><span data-i18n="v.naver">Naver Map</span> ↗</a>
         </div>
         <div class="review-bar" id="reviews">
-          <p class="rev-cap" data-i18n="rev.cap">Guest reviews</p>
+          <p class="rev-cap" data-i18n="rev.cap">Verified reviews</p>
           <div class="rev-row">
-            <a class="rev" href="https://www.google.com/maps/search/?api=1&amp;query=JJ+BEAUTY+LAB+Myeongdong+108+Toegye-ro+Jung-gu+Seoul" target="_blank" rel="noopener">
-              <span class="rev-k">Google<span class="ar" aria-hidden="true"> ↗</span></span>
-              <span class="rev-v" data-i18n="rev.g">★ 5.0 · 64+ reviews</span>
-            </a>
-            <a class="rev" href="https://m.place.naver.com/place/1576900354/review/visitor" target="_blank" rel="noopener">
-              <span class="rev-k">Naver Place<span class="ar" aria-hidden="true"> ↗</span></span>
-              <span class="rev-v" data-i18n="rev.n">78+ visitor reviews</span>
-            </a>
-            <div class="rev rev--plain">
-              <span class="rev-k">Creatrip</span>
-              <span class="rev-v" data-i18n="rev.c">★ 5.0 · 80+ reviews</span>
-            </div>
+            <a class="rev-chip" href="https://www.google.com/maps/search/?api=1&amp;query=JJ+BEAUTY+LAB+Myeongdong+108+Toegye-ro+Jung-gu+Seoul" target="_blank" rel="noopener"><span data-i18n="rev.g">Google 64+</span><span class="ar" aria-hidden="true">↗</span></a>
+            <a class="rev-chip" href="https://m.place.naver.com/place/1576900354/review/visitor" target="_blank" rel="noopener"><span data-i18n="rev.n">Naver 105+</span><span class="ar" aria-hidden="true">↗</span></a>
+            <span class="rev-chip rev-chip--plain"><span data-i18n="rev.c">Creatrip ★5.0 (80+)</span></span>
           </div>
         </div>
       </div>
@@ -1406,10 +1390,10 @@
     "v.hoursNote": "By appointment — hours can change on public holidays.",
     "v.gmaps": "Google Maps",
     "v.naver": "Naver Map",
-    "rev.cap": "Guest reviews",
-    "rev.g": "★ 5.0 · 64+ reviews",
-    "rev.n": "78+ visitor reviews",
-    "rev.c": "★ 5.0 · 80+ reviews",
+    "rev.cap": "Verified reviews",
+    "rev.g": "Google 64+",
+    "rev.n": "Naver 105+",
+    "rev.c": "Creatrip ★5.0 (80+)",
     "book.title": "Reserve your visit",
     "book.text": "Tell us the treatment you are considering, your preferred date and — if you are travelling — your flight time. Design, price and time are confirmed with you directly.",
     "ch.kakao": "KakaoTalk Channel",
@@ -1612,10 +1596,10 @@
     "v.hoursNote": "完全予約制です。祝日は営業時間が変わることがあります。",
     "v.gmaps": "Googleマップ",
     "v.naver": "NAVERマップ",
-    "rev.cap": "クチコミ",
-    "rev.g": "★ 5.0・クチコミ64+件",
-    "rev.n": "訪問者クチコミ 78+件",
-    "rev.c": "★ 5.0・クチコミ80+件",
+    "rev.cap": "実際のクチコミ",
+    "rev.g": "Google 64+件",
+    "rev.n": "NAVER 105+件",
+    "rev.c": "Creatrip ★5.0（80+）",
     "book.title": "ご予約",
     "book.text": "ご希望のメニュー、ご希望の日時、旅行中の方は帰国のフライト時間をお知らせください。デザイン・料金・お時間は直接ご相談のうえ確定します。",
     "ch.kakao": "カカオトーク",
@@ -1818,10 +1802,10 @@
     "v.hoursNote": "採預約制，國定假日時間可能調整。",
     "v.gmaps": "Google 地圖",
     "v.naver": "Naver 地圖",
-    "rev.cap": "評價",
-    "rev.g": "★ 5.0・64+ 則評價",
-    "rev.n": "訪客評價 78+ 則",
-    "rev.c": "★ 5.0・80+ 則評價",
+    "rev.cap": "真實評價",
+    "rev.g": "Google 64+ 則",
+    "rev.n": "Naver 105+ 則",
+    "rev.c": "Creatrip ★5.0（80+）",
     "book.title": "預約您的時間",
     "book.text": "請告訴我們您想做的療程、希望的日期；若正在旅行，也請附上回程班機時間。設計、價格與時段會與您直接確認。",
     "ch.kakao": "KakaoTalk 頻道",
@@ -2024,10 +2008,10 @@
     "v.hoursNote": "예약제로 운영합니다. 공휴일에는 시간이 달라질 수 있습니다.",
     "v.gmaps": "구글 지도",
     "v.naver": "네이버 지도",
-    "rev.cap": "후기",
-    "rev.g": "★ 5.0 · 후기 64+",
-    "rev.n": "방문자 후기 78+",
-    "rev.c": "★ 5.0 · 후기 80+",
+    "rev.cap": "검증된 후기",
+    "rev.g": "구글 후기 64+",
+    "rev.n": "네이버 후기 105+",
+    "rev.c": "크리에이트립 ★5.0 (80+)",
     "book.title": "예약 안내",
     "book.text": "원하시는 시술과 날짜, 여행 중이시라면 출국 항공편 시간까지 알려 주세요. 디자인·가격·시간은 직접 확인해 확정해 드립니다.",
     "ch.kakao": "카카오톡 채널",
