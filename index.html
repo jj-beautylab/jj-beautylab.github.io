@@ -285,54 +285,25 @@
   .band .track span::after{content:"✦";color:var(--gold-soft);font-size:9px;letter-spacing:0}
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  /* ---------- treatments ---------- */
+  /* ---------- treatments & results, one section ---------- */
   .head-split{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:clamp(34px,5vw,58px)}
   .head-split.wide{grid-template-columns:1.12fr .88fr}
-  .list{margin-top:8px}
-  .treat{
-    display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);
-    padding:30px 0;border-top:1px solid var(--line);align-items:start;
+  /* the note that answers the chosen filter, right under the filter buttons */
+  #result{scroll-margin-top:84px}
+  .cat-box{
+    position:relative;margin:0 0 clamp(20px,3vw,28px);
+    padding:clamp(14px,1.9vw,18px) clamp(16px,2.2vw,22px);
+    border-left:2px solid var(--gold);background:rgba(252,250,246,.78);
   }
-  .treat:last-child{border-bottom:1px solid var(--line)}
-  .treat .num{font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.2em;color:var(--gold);padding-top:9px}
-  .treat h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.2vw,27px);line-height:1.2;margin:0}
-  .treat .sub{margin:9px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-  .treat p{margin:0;font-size:15px;line-height:1.8;color:var(--ink-soft)}
-  .treat:hover h3{color:var(--gold);transition:color .3s ease}
-
-  /* ---------- brow style guide ---------- */
-  .styles{background:linear-gradient(180deg,rgba(239,232,219,.6),rgba(246,242,234,0))}
-  .brow-guide{max-width:720px;margin:0 auto clamp(26px,3.6vw,44px)}
-  .brow-guide a{display:block;line-height:0}
-  .brow-guide img{
-    width:100%;height:auto;display:block;background:#FAF5E2;
-    border:1px solid rgba(36,32,25,.12);
-    box-shadow:0 34px 70px -56px rgba(36,32,25,.6);
-  }
-  /* the chart's own lettering is small on a phone — say it can be opened bigger */
-  .zoom-hint{display:none;margin:11px 0 0;text-align:center;font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
-  .style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,13px)}
-  .style-card{
-    background:var(--ivory);border:1px solid rgba(36,32,25,.12);
-    padding:clamp(10px,1.2vw,13px);display:grid;grid-template-columns:clamp(74px,22%,104px) minmax(0,1fr);
-    gap:clamp(10px,1.3vw,14px);align-items:center;
-  }
-  .style-card .sc-thumb{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cream-deep);display:block}
-  .style-card .sc-body{min-width:0}
-  .style-card .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  .style-card .snum{font-size:9.5px;letter-spacing:.2em;color:var(--gold)}
-  .style-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.7vw,21px);margin:0;line-height:1.2}
-  .style-card .ssub{margin:3px 0 0;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .style-card p.sum{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-soft);text-wrap:pretty}
-  /* Korean readers keep the chart and get the photo cards too */
-  .style-note{
-    margin:clamp(20px,3vw,30px) 0 0;padding:18px 22px;border-left:2px solid var(--gold);
-    background:rgba(252,250,246,.7);font-size:13.5px;line-height:1.8;color:var(--ink-soft);
-  }
+  .cat-block{display:none}
+  .cat-block.is-on{display:block}
+  html:not(.js) .cat-block{display:block}
+  .cat-k{margin:0 0 5px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);line-height:1.5}
+  .cat-d{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-soft);max-width:78ch;text-wrap:pretty}
 
   /* ---------- gallery ---------- */
   .result{background:linear-gradient(180deg,rgba(239,232,219,.55),rgba(246,242,234,0))}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(18px,3vw,26px)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
   .filters button{
     border:1px solid rgba(36,32,25,.22);background:none;cursor:pointer;
     padding:9px 16px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
@@ -554,17 +525,11 @@
     .why .wrap{gap:34px}
     .faq-grid{gap:26px}
     .visit .wrap{gap:34px}
-    .treat{grid-template-columns:34px minmax(0,1fr);gap:8px 16px;padding:24px 0}
-    .treat p{grid-column:2;margin-top:6px}
-    .treat .sub{margin-top:6px}
     .gallery{grid-template-columns:repeat(2,1fr)}
     .gallery figure.w{aspect-ratio:4/3}
     .stats{grid-template-columns:repeat(2,1fr);gap:20px}
   }
   @media (max-width:760px){
-    .brow-guide{max-width:none}
-    .zoom-hint{display:block}
-    .style-grid{grid-template-columns:1fr}
     .career-grid{grid-template-columns:repeat(2,1fr);gap:10px}
     .career-grid figcaption{font-size:10.5px;line-height:1.5}
     .career-press{grid-template-columns:clamp(84px,22vw,108px) minmax(0,1fr);gap:12px;padding:12px}
@@ -610,7 +575,6 @@
     </a>
     <nav class="main" aria-label="Sections">
       <a href="#treatments" data-i18n="nav.treat">Treatments</a>
-      <a href="#styles" data-i18n="nav.styles">Brow styles</a>
       <a href="#result" data-i18n="nav.result">Results</a>
       <a href="#career" data-i18n="nav.career">Career</a>
       <a class="picks-link" href="./picks/"><span class="picks-pill"><span class="pk-e" aria-hidden="true">🛍️</span><span data-i18n="nav.picks">Picks</span></span></a>
@@ -635,7 +599,7 @@
         <p class="lead reveal" data-i18n="hero.lead">Seventeen years of drawing brows, liner and lips by hand in the middle of Myeongdong. A pain-free hairstroke technique that needs no numbing cream, and a design made for one face only — yours.</p>
         <div class="hero-actions reveal">
           <a class="btn" href="#visit" data-i18n="hero.cta1">Book an appointment</a>
-          <a class="link-arrow" href="#styles"><span data-i18n="hero.cta2">Brow styles</span> <span aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="#result"><span data-i18n="hero.cta2">Real results</span> <span aria-hidden="true">→</span></a>
         </div>
         <p class="price-note reveal" data-i18n="hero.priceNote" data-i18n-html><b>Prices on request</b> — we quote you before you book, on KakaoTalk · LINE · WhatsApp · WeChat · Instagram DM.</p>
       </div>
@@ -664,133 +628,57 @@
     </div>
   </div>
 
-  <section class="sec" id="treatments">
+  <section class="sec result" id="treatments">
     <div class="wrap">
       <div class="head-split wide">
         <div class="reveal">
-          <p class="eyebrow" data-i18n="treat.eyebrow">Signature treatments</p>
-          <h2 data-i18n="treat.title" data-i18n-html>Five treatments,<br>one standard of detail.</h2>
+          <p class="eyebrow" data-i18n="treat.eyebrow">Treatments &amp; real results</p>
+          <h2 data-i18n="treat.title" data-i18n-html>Seven treatments,<br>before and after.</h2>
         </div>
-        <p class="lead reveal" data-i18n="treat.lead">Every visit starts with a face-to-face consultation and a design drawn on your features, then pigment placed in the upper layer of the skin — soft on the day, softer as it settles.</p>
+        <p class="lead reveal" data-i18n="treat.lead">Every visit starts with a face-to-face consultation and a design drawn on your features. Pick a category to read what the treatment is — the real before-and-after photos sit right underneath.</p>
       </div>
-      <div class="list">
-        <article class="treat reveal">
-          <div class="num">01</div>
-          <div><h3 data-i18n="t1.name">Art Make-up</h3><p class="sub" data-i18n="t1.sub">Semi-permanent makeup, drawn to one face</p></div>
-          <p data-i18n="t1.desc">The craft as a whole — brows, liner, lips, hairline and scalp designed for one face, in one sitting or across visits.</p>
-        </article>
-        <article class="treat reveal">
-          <div class="num">02</div>
-          <div><h3 data-i18n="t2.name">Hairstroke Brow</h3><p class="sub" data-i18n="t2.sub">Brows, hair by hair</p></div>
-          <p data-i18n="t2.desc">Strokes drawn one hair at a time rebuild the brow line, so the result reads as growth rather than a block of colour.</p>
-        </article>
-        <article class="treat reveal">
-          <div class="num">03</div>
-          <div><h3 data-i18n="t3.name">Eyeliner Tattoo</h3><p class="sub" data-i18n="t3.sub">A line along the lashes</p></div>
-          <p data-i18n="t3.desc">A fine line set into the lash line — from almost invisible definition to a soft wing at the outer corner.</p>
-        </article>
-        <article class="treat reveal">
-          <div class="num">04</div>
-          <div><h3 data-i18n="t4.name">Lip Blushing</h3><p class="sub" data-i18n="t4.sub">Colour, brought back</p></div>
-          <p data-i18n="t4.desc">A veil of pigment over pale, dark or uneven lips, restoring a flush that looks rested rather than painted.</p>
-        </article>
-        <article class="treat reveal">
-          <div class="num">05</div>
-          <div><h3 data-i18n="t5.name">Hairline Shading</h3><p class="sub" data-i18n="t5.sub">Where the hair thins at the edge</p></div>
-          <p data-i18n="t5.desc">Soft stippling along the hairline brings a receding edge forward and makes thin hair read as density.</p>
-        </article>
-        <article class="treat reveal">
-          <div class="num">06</div>
-          <div><h3 data-i18n="t6.name">Scalp Tattoo (SMP)</h3><p class="sub" data-i18n="t6.sub">SMP for thinning areas</p></div>
-          <p data-i18n="t6.desc">Micro-points of pigment soften a visible scalp line and give thinning areas the look of density.</p>
-        </article>
-        <article class="treat reveal">
-          <div class="num">07</div>
-          <div><h3 data-i18n="t7.name">Premium Lash Perm</h3><p class="sub" data-i18n="t7.sub">Lifted, darkened, cared for</p></div>
-          <p data-i18n="t7.desc">Lashes curled from the root and tinted black, with a growth-care routine to keep them — no extensions, no daily mascara.</p>
-        </article>
-      </div>
-      <p class="style-note reveal" data-i18n="treat.note">Each treatment comes with aftercare: how to wash it, what to avoid for the first week, and the skin-care routine that keeps the colour. For hairline, scalp and lashes we also suggest growth products — ask at consultation.</p>
-    </div>
-  </section>
 
-  <section class="sec styles" id="styles">
-    <div class="wrap">
-      <div class="head-split wide">
-        <div class="reveal">
-          <p class="eyebrow" data-i18n="styles.eyebrow">Eyebrow style guide</p>
-          <h2 data-i18n="styles.title" data-i18n-html>Four ways to draw a brow.<br>One is right for your face.</h2>
+      <div id="result">
+        <div class="filters reveal" role="group" aria-label="Filter results">
+          <button type="button" data-cat="all" aria-pressed="true" data-i18n="fAll">All</button>
+          <button type="button" data-cat="brow" aria-pressed="false" data-i18n="fBrow">Brows</button>
+          <button type="button" data-cat="scalp" aria-pressed="false" data-i18n="fScalp">Scalp &amp; Hairline</button>
+          <button type="button" data-cat="line" aria-pressed="false" data-i18n="fEye">Eyeliner</button>
+          <button type="button" data-cat="men" aria-pressed="false" data-i18n="fMen">Men</button>
+          <button type="button" data-cat="lip" aria-pressed="false" data-i18n="fLip">Lips</button>
+          <button type="button" data-cat="lash" aria-pressed="false" data-i18n="fLash">Lashes</button>
         </div>
-        <p class="lead reveal" data-i18n="styles.lead">Every brow is drawn one of four ways. What separates them is how the pigment enters the skin — and with it, pain, bleeding and how you wash your face for the next week.</p>
-      </div>
 
-      <figure class="brow-guide reveal">
-        <a href="assets/brow-guide.jpg" target="_blank" rel="noopener">
-          <img src="assets/brow-guide.jpg" width="1153" height="1440" alt="The studio's own eyebrow style chart: Hairstroke, Emboss, Shading and Combo compared by who each suits, pain and aftercare" data-i18n-alt="styles.imgAlt" decoding="async">
-        </a>
-        <figcaption class="zoom-hint" data-i18n="styles.zoom">Tap the chart to see it larger</figcaption>
-      </figure>
-
-      <div class="style-grid">
-        <article class="style-card reveal">
-          <img class="sc-thumb" src="assets/s-brow-01.jpg" width="480" height="360" alt="Hairstroke brow, healed — drawn hair by hair" loading="lazy" decoding="async">
-          <div class="sc-body">
-            <div class="top"><h3 data-i18n="s1.name">Hairstroke</h3><span class="snum">01</span></div>
-            <p class="ssub" data-i18n="s1.sub">Hair by hair, no wound</p>
-            <p class="sum" data-i18n="s1.sum">Strokes hair by hair, even where sparse · no pain · wash as usual from day one</p>
+        <div class="cat-box reveal" aria-live="polite">
+          <div class="cat-block is-on" data-cat="all">
+            <p class="cat-k" data-i18n="cat.all.k">Art make-up · every treatment</p>
+            <p class="cat-d" data-i18n="cat.all.d">A face-to-face design drawn on your features, pigment placed in the upper layer of the skin, pain and bleeding kept to a minimum, and aftercare explained before you leave — brows, liner, lips, hairline and scalp, in one sitting or across visits.</p>
           </div>
-        </article>
-
-        <article class="style-card reveal">
-          <img class="sc-thumb" src="assets/s-brow-07.jpg" width="480" height="360" alt="Natural brow with an even, defined line" loading="lazy" decoding="async">
-          <div class="sc-body">
-            <div class="top"><h3 data-i18n="s2.name">Emboss</h3><span class="snum">02</span></div>
-            <p class="ssub" data-i18n="s2.sub">Even lines, natural</p>
-            <p class="sum" data-i18n="s2.sum">A crisp even line on brows that have hair · slight tenderness · keep dry one week</p>
+          <div class="cat-block" data-cat="brow">
+            <p class="cat-k" data-i18n="cat.brow.k">Eyebrows · hairstroke, emboss, shading, combo</p>
+            <p class="cat-d" data-i18n="cat.brow.d">Drawn hair by hair so the result reads as growth — hairstroke needs no numbing cream, barely bleeds and lets you wash your face the same day. Emboss, shading and combo are chosen for your own hairs and skin.</p>
           </div>
-        </article>
-
-        <article class="style-card reveal">
-          <img class="sc-thumb" src="assets/s-brow-05.jpg" width="480" height="360" alt="Shading brow, healed — soft powder fill with no strokes, close-up" loading="lazy" decoding="async">
-          <div class="sc-body">
-            <div class="top"><h3 data-i18n="s3.name">Shading</h3><span class="snum">03</span></div>
-            <p class="ssub" data-i18n="s3.sub">Powder softness</p>
-            <p class="sum" data-i18n="s3.sum">Soft powder fill for sparse brows or old work · slight tenderness · dry a few days</p>
+          <div class="cat-block" data-cat="scalp">
+            <p class="cat-k" data-i18n="cat.scalp.k">Hairline &amp; scalp</p>
+            <p class="cat-d" data-i18n="cat.scalp.d">Hairline shading brings a receding edge forward; scalp SMP fills between the follicles so thin areas read as density. We also suggest the hair-care and growth products that keep it.</p>
           </div>
-        </article>
-
-        <article class="style-card reveal">
-          <img class="sc-thumb" src="assets/s-brow-08.jpg" width="480" height="360" alt="Combo brow — strokes at the front, soft shading at the tail" loading="lazy" decoding="async">
-          <div class="sc-body">
-            <div class="top"><h3 data-i18n="s4.name">Combo</h3><span class="snum">04</span></div>
-            <p class="ssub" data-i18n="s4.sub">Lines in front, shading behind</p>
-            <p class="sum" data-i18n="s4.sum">Strokes at the front, soft gradient at the tail · slight tenderness · dry a few days</p>
+          <div class="cat-block" data-cat="line">
+            <p class="cat-k" data-i18n="cat.line.k">Eyeliner</p>
+            <p class="cat-d" data-i18n="cat.line.d">From a line between the lashes that reads as your own definition, to a soft tail at the outer corner — designed to open the eye, never to look drawn on.</p>
           </div>
-        </article>
-      </div>
-
-      <p class="style-note reveal" data-i18n="styles.note">Not sure which one? The director chooses after looking at your own brow hairs and skin — and tells you why.</p>
-    </div>
-  </section>
-
-  <section class="sec result" id="result">
-    <div class="wrap">
-      <div class="head-split wide">
-        <div class="reveal">
-          <p class="eyebrow" data-i18n="result.eyebrow">Real results</p>
-          <h2 data-i18n="result.title" data-i18n-html>Before and after,<br>unedited.</h2>
+          <div class="cat-block" data-cat="men">
+            <p class="cat-k" data-i18n="cat.men.k">Men's brows</p>
+            <p class="cat-d" data-i18n="cat.men.d">Brow tidying that follows the natural hair pattern and fills only what is missing, so nothing looks drawn.</p>
+          </div>
+          <div class="cat-block" data-cat="lip">
+            <p class="cat-k" data-i18n="cat.lip.k">Lip blushing</p>
+            <p class="cat-d" data-i18n="cat.lip.d">Pale, dark or uneven lips brought back to a clear, natural flush — colour that looks rested rather than painted.</p>
+          </div>
+          <div class="cat-block" data-cat="lash">
+            <p class="cat-k" data-i18n="cat.lash.k">Premium lash perm</p>
+            <p class="cat-d" data-i18n="cat.lash.d">Lifted from the root, tinted black and finished with lash care — no extensions, no daily mascara.</p>
+          </div>
         </div>
-        <p class="lead reveal" data-i18n="result.lead">Every brow, lip and lash below was done by the director in this studio. Choose a category to narrow it down.</p>
-      </div>
-
-      <div class="filters reveal" role="group" aria-label="Filter results">
-        <button type="button" data-cat="all" aria-pressed="true" data-i18n="fAll">All</button>
-        <button type="button" data-cat="brow" aria-pressed="false" data-i18n="fBrow">Brows</button>
-        <button type="button" data-cat="scalp" aria-pressed="false" data-i18n="fScalp">Scalp &amp; Hairline</button>
-        <button type="button" data-cat="line" aria-pressed="false" data-i18n="fEye">Eyeliner</button>
-        <button type="button" data-cat="men" aria-pressed="false" data-i18n="fMen">Men</button>
-        <button type="button" data-cat="lip" aria-pressed="false" data-i18n="fLip">Lips</button>
-        <button type="button" data-cat="lash" aria-pressed="false" data-i18n="fLash">Lashes</button>
       </div>
 
       <div class="gallery reveal">
@@ -1223,10 +1111,9 @@
 {
   "en": {
     "meta.title": "JJ BEAUTY LAB — Semi-Permanent Makeup in Myeongdong, Seoul",
-    "meta.desc": "Semi-permanent makeup in Myeongdong, Seoul since 2010 — 17 years and 15,000+ treatments. Hairstroke brows, four brow techniques compared, eyeliner, lip blushing, hairline and scalp shading, premium lash perm. English, 日本語 and 中文 spoken.",
+    "meta.desc": "Semi-permanent makeup in Myeongdong, Seoul since 2010 — 17 years and 15,000+ treatments. Hairstroke brows, eyeliner, lip blushing, hairline and scalp shading, premium lash perm, with real before-and-after results. English, 日本語 and 中文 spoken.",
     "skip": "Skip to content",
     "nav.treat": "Treatments",
-    "nav.styles": "Brow styles",
     "nav.result": "Results",
     "nav.career": "Career",
     "nav.picks": "Picks",
@@ -1236,50 +1123,28 @@
     "hero.title": "Brows that look like they were <em>always</em> yours.",
     "hero.lead": "Seventeen years and more than fifteen thousand treatments, all by hand in the middle of Myeongdong. A pain-free hairstroke technique that needs no numbing cream, and a design made for one face only — yours.",
     "hero.cta1": "Book an appointment",
-    "hero.cta2": "Brow styles",
+    "hero.cta2": "Real results",
     "hero.priceNote": "<b>Prices on request</b> — we quote you before you book, on KakaoTalk · LINE · WhatsApp · WeChat · Instagram DM.",
     "hero.since": "Since 2010",
     "hero.caption": "Hairstroke brows, healed — tap Before to compare",
     "band": "Pain-free technique ✦ No numbing cream ✦ 15,000+ treatments ✦ 1:1 custom design ✦ Myeongdong · Seoul ✦ Since 2010",
-    "treat.eyebrow": "Signature treatments",
-    "treat.title": "Seven treatments,<br>one standard of detail.",
-    "treat.lead": "Every visit starts with a face-to-face consultation and a design drawn on your features, then pigment placed in the upper layer of the skin — soft on the day, softer as it settles.",
-    "t1.name": "Art Make-up",
-    "t1.sub": "Semi-permanent makeup, drawn to one face",
-    "t1.desc": "The craft as a whole — brows, liner, lips, hairline and scalp designed for one face, in one sitting or across visits.",
-    "t2.name": "Hairstroke Brow",
-    "t2.sub": "Brows, hair by hair",
-    "t2.desc": "Strokes drawn one hair at a time rebuild the brow line, so the result reads as growth rather than a block of colour. The skin is not cut, so there is no bleeding.",
-    "t3.name": "Eyeliner Tattoo",
-    "t3.sub": "A line along the lashes",
-    "t3.desc": "A fine line set into the lash line — from almost invisible definition to a soft wing at the outer corner.",
-    "t4.name": "Lip Blushing",
-    "t4.sub": "Colour, brought back",
-    "t4.desc": "A veil of pigment over pale, dark or uneven lips, restoring a flush that looks rested rather than painted.",
-    "t5.name": "Hairline Shading",
-    "t5.sub": "Where the hair thins at the edge",
-    "t5.desc": "Soft stippling along the hairline brings a receding edge forward and makes thin hair read as density.",
-    "styles.eyebrow": "Eyebrow style guide",
-    "styles.title": "Four ways to draw a brow.<br>One is right for your face.",
-    "styles.lead": "Every brow is drawn one of four ways. What separates them is how the pigment enters the skin — and with it, pain, bleeding and how you wash your face for the next week.",
-    "styles.note": "Not sure which one? The director chooses after looking at your own brow hairs and skin — and tells you why.",
-    "styles.imgAlt": "The studio's eyebrow style chart, comparing Hairstroke, Emboss, Shading and Combo by who each suits, pain and aftercare",
-    "styles.zoom": "Tap the chart to see it larger",
-    "s1.name": "Hairstroke",
-    "s1.sub": "Hair by hair, no wound",
-    "s1.sum": "Strokes hair by hair, even where sparse · no pain · wash as usual from day one",
-    "s2.name": "Emboss",
-    "s2.sub": "Even lines, natural",
-    "s2.sum": "A crisp even line on brows that have hair · slight tenderness · keep dry one week",
-    "s3.name": "Shading",
-    "s3.sub": "Powder softness",
-    "s3.sum": "Soft powder fill for sparse brows or old work · slight tenderness · dry a few days",
-    "s4.name": "Combo",
-    "s4.sub": "Lines in front, shading behind",
-    "s4.sum": "Strokes at the front, soft gradient at the tail · slight tenderness · dry a few days",
-    "result.eyebrow": "Real results",
-    "result.title": "Before and after,<br>unedited.",
-    "result.lead": "Every result below — brow, hairline, eyeliner, lip, lash and scalp — was done by the director in this studio. Choose a category to narrow it down.",
+    "treat.eyebrow": "Treatments & real results",
+    "treat.title": "Seven treatments,<br>before and after.",
+    "treat.lead": "Every visit starts with a face-to-face consultation and a design drawn on your features. Pick a category to read what the treatment is — the real before-and-after photos sit right underneath.",
+    "cat.all.k": "Art make-up · every treatment",
+    "cat.all.d": "A face-to-face design drawn on your features, pigment placed in the upper layer of the skin, pain and bleeding kept to a minimum, and aftercare explained before you leave — brows, liner, lips, hairline and scalp, in one sitting or across visits.",
+    "cat.brow.k": "Eyebrows · hairstroke, emboss, shading, combo",
+    "cat.brow.d": "Drawn hair by hair so the result reads as growth — hairstroke needs no numbing cream, barely bleeds and lets you wash your face the same day. Emboss, shading and combo are chosen for your own hairs and skin.",
+    "cat.scalp.k": "Hairline & scalp",
+    "cat.scalp.d": "Hairline shading brings a receding edge forward; scalp SMP fills between the follicles so thin areas read as density. We also suggest the hair-care and growth products that keep it.",
+    "cat.line.k": "Eyeliner",
+    "cat.line.d": "From a line between the lashes that reads as your own definition, to a soft tail at the outer corner — designed to open the eye, never to look drawn on.",
+    "cat.men.k": "Men's brows",
+    "cat.men.d": "Brow tidying that follows the natural hair pattern and fills only what is missing, so nothing looks drawn.",
+    "cat.lip.k": "Lip blushing",
+    "cat.lip.d": "Pale, dark or uneven lips brought back to a clear, natural flush — colour that looks rested rather than painted.",
+    "cat.lash.k": "Premium lash perm",
+    "cat.lash.d": "Lifted from the root, tinted black and finished with lash care — no extensions, no daily mascara.",
     "result.note": "Photographs of individual guests, shared with their permission. Healed results vary with skin and aftercare.",
     "fAll": "All",
     "fBrow": "Brows",
@@ -1415,13 +1280,6 @@
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "Semi-permanent makeup · Myeongdong, Seoul · since 2010",
     "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "treat.note": "Each treatment comes with aftercare: how to wash it, what to avoid for the first week, and the skin-care routine that keeps the colour. For hairline, scalp and lashes we also suggest growth products — ask at consultation.",
-    "t6.name": "Scalp Tattoo (SMP)",
-    "t6.sub": "SMP for thinning areas",
-    "t6.desc": "Micro-points of pigment soften a visible scalp line and give thinning areas the look of density.",
-    "t7.name": "Premium Lash Perm",
-    "t7.sub": "Lifted, darkened, cared for",
-    "t7.desc": "Lashes curled from the root and tinted black, with a growth-care routine to keep them — no extensions, no daily mascara.",
     "st1n": "2010",
     "st2n": "15,000+",
     "st3n": "6 yrs",
@@ -1429,10 +1287,9 @@
   },
   "ja": {
     "meta.title": "JJ BEAUTY LAB｜明洞のアートメイク（ソウル）",
-    "meta.desc": "ソウル・明洞のアートメイクサロン JJ BEAUTY LAB。2010年から17年、施術1万5千件以上。ヘアストロークブロウ・4つの眉技法の比較・アイライン・リップ・ヘアライン・頭皮SMP・プレミアムまつげパーマ。麻酔クリームに頼らない無痛テクニック。日本語・英語・中国語で直接ご対応します。",
+    "meta.desc": "ソウル・明洞のアートメイクサロン JJ BEAUTY LAB。2010年から17年、施術1万5千件以上。ヘアストロークブロウ・アイライン・リップ・ヘアライン・頭皮SMP・プレミアムまつげパーマを、実際のビフォーアフターとともに。麻酔クリームに頼らない無痛テクニック。日本語・英語・中国語で直接ご対応します。",
     "skip": "本文へスキップ",
     "nav.treat": "メニュー",
-    "nav.styles": "眉スタイル",
     "nav.result": "仕上がり",
     "nav.career": "経歴",
     "nav.picks": "おすすめ",
@@ -1442,50 +1299,28 @@
     "hero.title": "生まれつきのような、<br>自然な眉を。",
     "hero.lead": "明洞の中心で17年、1万5千件以上を手で描いてきました。麻酔クリームに頼らない無痛のヘアストローク、そして世界にひとつ、あなたの顔のためのデザイン。",
     "hero.cta1": "ご予約はこちら",
-    "hero.cta2": "眉スタイルを見る",
+    "hero.cta2": "実際の症例",
     "hero.priceNote": "<b>料金はお問い合わせください</b> — ご予約前に、カカオトーク・LINE・WhatsApp・WeChat・Instagram DMでお見積りをお伝えします。",
     "hero.since": "2010年から",
     "hero.caption": "ヘアストローク眉（定着後）— ビフォーに切り替えて比較",
     "band": "無痛テクニック ✦ 麻酔クリーム不要 ✦ 施術1万5千件以上 ✦ 完全1:1デザイン ✦ 明洞・ソウル ✦ 2010年から",
-    "treat.eyebrow": "シグネチャーメニュー",
-    "treat.title": "7つのメニュー、<br>ひとつの丁寧さ。",
-    "treat.lead": "すべての施術は対面カウンセリングと、お客様の骨格に合わせたデザインから始まります。色素は皮膚の浅い層へ。施術直後はやわらかく、落ち着くほど自然になります。",
-    "t1.name": "アートメイク",
-    "t1.sub": "ひとつの顔のために描く",
-    "t1.desc": "眉・アイライン・唇・ヘアライン・頭皮を、ひとりの顔に合わせてデザインする技術全体。一度に、あるいは数回に分けて施術します。",
-    "t2.name": "ヘアストロークブロウ",
-    "t2.sub": "一本ずつ描く眉",
-    "t2.desc": "毛を一本ずつ描き足して眉の流れをつくるので、色の面ではなく、生えているように見えます。皮膚を傷つけないので出血もありません。",
-    "t3.name": "アイラインタトゥー",
-    "t3.sub": "まつげの生え際に",
-    "t3.desc": "まつげの生え際に入れる極細のライン。ほとんど分からない自然な線から、目尻のやわらかな跳ねまで。",
-    "t4.name": "リップブラッシング",
-    "t4.sub": "血色を、取り戻す",
-    "t4.desc": "色が薄い唇、暗い唇、色むらのある唇に、透けるような色をひと塗り。塗ったのではなく、休んだ顔に見えます。",
-    "t5.name": "ヘアラインシェーディング",
-    "t5.sub": "生え際が薄くなったところに",
-    "t5.desc": "生え際に沿って細かく点を入れ、後退したラインを前に見せ、髪が薄い部分に密度を感じさせます。",
-    "styles.eyebrow": "眉スタイルガイド",
-    "styles.title": "眉の描き方は4つ。<br>あなたの顔に合うのは1つ。",
-    "styles.lead": "眉は4つの技法のどれかで描きます。色素が肌に入る深さが違うため、痛み・出血・そのあとの洗顔の仕方も変わります。",
-    "styles.note": "どれがいいか迷ったら、院長がお客様の眉と肌を見て選び、理由もご説明します。",
-    "styles.imgAlt": "ヘアストローク・エンボ・シェーディング・コンボの4つを、向いている方・痛み・アフターケアで比べた院内の眉スタイル表",
-    "styles.zoom": "画像をタップすると大きく表示できます",
-    "s1.name": "ヘアストローク",
-    "s1.sub": "一本ずつ、傷をつけずに",
-    "s1.sum": "毛が少なくても一本ずつ自然に・無痛・当日から洗顔OK",
-    "s2.name": "エンボ（ライン）",
-    "s2.sub": "均一な線で、自然に",
-    "s2.sum": "自毛がある眉にくっきり均一な線・軽い痛みと出血・約1週間は乾かす",
-    "s3.name": "シェーディング",
-    "s3.sub": "パウダーのやわらかさ",
-    "s3.sum": "薄い眉や古い眉をやわらかい霧感で・わずかな出血と痛み・数日は乾かす",
-    "s4.name": "コンボ",
-    "s4.sub": "前は線、後ろはぼかし",
-    "s4.sum": "前半は線、後半はグラデーション・わずかな出血と痛み・数日は乾かす",
-    "result.eyebrow": "実際の仕上がり",
-    "result.title": "ビフォーとアフター、<br>そのまま。",
-    "result.lead": "下の眉・ヘアライン・アイライン・唇・まつげ・頭皮はすべて、このスタジオで院長が施術したものです。カテゴリーを選ぶと絞り込めます。",
+    "treat.eyebrow": "メニューと実際の症例",
+    "treat.title": "7つのメニューを、<br>症例で。",
+    "treat.lead": "すべての施術は対面カウンセリングと、お客様の骨格に合わせたデザインから始まります。カテゴリーを選ぶと、そのメニューの内容と実際のビフォーアフターがすぐ下に並びます。",
+    "cat.all.k": "アートメイク全体",
+    "cat.all.d": "お顔に合わせて対面でデザインし、色素は皮膚の浅い層へ。痛みと出血を最小限に抑え、施術後のケアもお帰り前にご案内します。眉・ライン・唇・生え際・頭皮まで、一度でも複数回でも。",
+    "cat.brow.k": "眉・ヘアストローク／エンバウス／シェーディング／コンボ",
+    "cat.brow.d": "一毛ずつ描くヘアストロークは、麻酔クリーム不要・ほとんど出血なし・当日から洗顔できます。エンバウス・シェーディング・コンボは、ご自身の毛と肌に合わせて選びます。",
+    "cat.scalp.k": "生え際・頭皮",
+    "cat.scalp.d": "生え際のシェーディングは後退したラインを前に、頭皮SMPは毛穴の間に色素を入れて薄い部分に密度を出します。維持のためのヘアケア・育毛製品もご提案します。",
+    "cat.line.k": "アイライン",
+    "cat.line.d": "まつげの間に入れる自然なラインから、目尻の柔らかな跳ねまで。目元を明るく開いて見せるデザインで、描いた印象は残しません。",
+    "cat.men.k": "メンズ眉",
+    "cat.men.d": "本来の毛の流れに沿って整え、足りない部分だけを補うので、描いた感じが出ません。",
+    "cat.lip.k": "リップブラッシング",
+    "cat.lip.d": "血色がなく暗い唇を、澄んだ自然な血色へ。塗ったというより、休んだ後のような色に整えます。",
+    "cat.lash.k": "プレミアムまつげパーマ",
+    "cat.lash.d": "根元から立ち上げ、ブラックティントとまつげケアまで。エクステ不要、毎日のマスカラも不要です。",
     "result.note": "お客様ご本人の写真で、掲載の許可をいただいています。定着後の状態は肌質とアフターケアで変わります。",
     "fAll": "すべて",
     "fBrow": "眉",
@@ -1621,13 +1456,6 @@
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "アートメイク · 明洞・ソウル · 2010年から",
     "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "treat.note": "どの施術にもアフターケアをお伝えします。当日からの洗顔、最初の1週間の注意、色を長持ちさせるスキンケアまで。ヘアライン・頭皮・まつげには育毛ケア用品もご提案しますので、カウンセリングでご相談ください。",
-    "t6.name": "頭皮タトゥー（SMP）",
-    "t6.sub": "薄くなった部分に",
-    "t6.desc": "点で入れる色素が頭皮のラインをやわらげ、薄くなった部分に密度があるように見せます。",
-    "t7.name": "プレミアムまつげパーマ",
-    "t7.sub": "立ち上げ、染め、育てる",
-    "t7.desc": "根元からカールさせ黒く染め、育成ケアもご案内します。エクステも、毎日のマスカラもいりません。",
     "st1n": "2010",
     "st2n": "15,000+",
     "st3n": "6年",
@@ -1635,10 +1463,9 @@
   },
   "zh": {
     "meta.title": "JJ BEAUTY LAB｜首爾明洞半永久化妝",
-    "meta.desc": "首爾明洞半永久化妝工作室 JJ BEAUTY LAB，2010年開業，17年、逾一萬五千件施術。飄眉、四種眉型技法比較、隱形眼線、粉霧唇、髮際線與頭皮紋髮、頂級翹睫，不需麻藥的無痛技法，可用中文、英文、日文直接溝通。",
+    "meta.desc": "首爾明洞半永久化妝工作室 JJ BEAUTY LAB，2010年開業，17年、逾一萬五千件施術。飄眉、隱形眼線、粉霧唇、髮際線與頭皮紋髮、頂級翹睫，並附真實 Before / After。不需麻藥的無痛技法，可用中文、英文、日文直接溝通。",
     "skip": "跳至主要內容",
     "nav.treat": "療程",
-    "nav.styles": "眉型指南",
     "nav.result": "成果",
     "nav.career": "經歷",
     "nav.picks": "好物推荐",
@@ -1648,50 +1475,28 @@
     "hero.title": "像自己長出來的眉毛。",
     "hero.lead": "17年來在明洞中心，用手完成超過一萬五千件施術。不需麻藥的無痛飄眉，以及只為您一張臉設計的專屬眉型。",
     "hero.cta1": "預約療程",
-    "hero.cta2": "看眉型指南",
+    "hero.cta2": "真實成果",
     "hero.priceNote": "<b>價格請洽詢</b> — 預約前，我們會在 KakaoTalk・LINE・WhatsApp・WeChat・Instagram 私訊中報價。",
     "hero.since": "2010年起",
     "hero.caption": "飄眉（定色後）— 切換 Before 即可比較",
     "band": "無痛技法 ✦ 不需麻藥 ✦ 逾 15,000 件施術 ✦ 一對一專屬設計 ✦ 明洞・首爾 ✦ 2010年起",
-    "treat.eyebrow": "招牌療程",
-    "treat.title": "七項療程，<br>同一種講究。",
-    "treat.lead": "每次療程都從面對面諮詢開始，依您的臉型畫出設計，再將色料置入皮膚淺層 — 當天柔和，恢復後更自然。",
-    "t1.name": "藝術紋繡",
-    "t1.sub": "為一張臉而畫",
-    "t1.desc": "眉、眼線、唇、髮際線與頭皮的整體設計與施作，可一次完成，也可分次安排。",
-    "t2.name": "飄眉",
-    "t2.sub": "一根一根的毛流",
-    "t2.desc": "一根一根描出毛流，重建眉形輪廓，看起來像自己長出來的眉毛，而不是一塊顏色。不破壞皮膚表層，因此不會出血。",
-    "t3.name": "隱形眼線",
-    "t3.sub": "沿著睫毛根部",
-    "t3.desc": "沿睫毛根部描繪的極細線條，從幾乎看不出來的自然定義，到眼尾柔和的延伸。",
-    "t4.name": "粉霧唇",
-    "t4.sub": "把氣色找回來",
-    "t4.desc": "在蒼白、暗沉或唇色不均的雙唇上薄薄上一層透亮色澤，看起來像休息夠了，而不是塗了口紅。",
-    "t5.name": "髮際線紋髮",
-    "t5.sub": "髮際稀疏處",
-    "t5.desc": "沿髮際線以細點上色，讓後退的邊界往前，稀疏處看起來更有髮量。",
-    "styles.eyebrow": "眉型指南",
-    "styles.title": "畫眉有四種方式。<br>適合您的只有一種。",
-    "styles.lead": "眉毛只會用四種技法之一完成。色素進入皮膚的深度不同，疼痛、出血與接下來一週的洗臉方式也不同。",
-    "styles.note": "不確定選哪一種？院長會看您的眉毛與膚質後決定，並說明原因。",
-    "styles.imgAlt": "比較飄眉、線條眉、霧眉、複合四種眉型的院內圖表，含適合對象、疼痛與術後照護",
-    "styles.zoom": "點按圖片可放大檢視",
-    "s1.name": "飄眉（毛流）",
-    "s1.sub": "一根一根，不破皮",
-    "s1.sum": "毛量少也能一根一根自然描繪・無痛、不出血・當天可正常洗臉",
-    "s2.name": "線條眉（自然）",
-    "s2.sub": "均勻線條，自然",
-    "s2.sum": "本身有毛的眉拉出俐落均勻線條・輕微疼痛與出血・約一週避免碰水",
-    "s3.name": "霧眉",
-    "s3.sub": "粉霧般的柔和",
-    "s3.sum": "稀疏眉或覆蓋舊眉，柔和霧感・輕微疼痛與出血・數天避免碰水",
-    "s4.name": "複合",
-    "s4.sub": "前段線條，後段霧感",
-    "s4.sum": "前段線條、後段漸層，兼具輪廓與柔和・輕微疼痛與出血・數天避免碰水",
-    "result.eyebrow": "實際成果",
-    "result.title": "Before 與 After，<br>沒有修圖。",
-    "result.lead": "以下每一張眉、髮際線、眼線、唇、睫毛與頭皮，都是院長在本工作室完成的作品。點選分類可篩選。",
+    "treat.eyebrow": "療程與真實成果",
+    "treat.title": "七項療程，<br>真實前後。",
+    "treat.lead": "每次療程都從面對面諮詢開始，依您的臉型畫出設計。點選分類，就能看到該項療程的說明，正下方是實際的 Before / After。",
+    "cat.all.k": "藝術紋繡・整體",
+    "cat.all.d": "面對面溝通後依您的五官設計，色料置於皮膚淺層，並把疼痛與出血降到最低，術後照護在離店前一一說明。眉、眼線、唇、髮際線與頭皮，一次或分次完成。",
+    "cat.brow.k": "眉部・飄眉／線條／粉霧／複合",
+    "cat.brow.d": "一筆一筆畫出線條，成果像自然生長；飄眉不需麻藥膏、幾乎不出血，當天即可洗臉。線條、粉霧、複合則依您的毛流與膚況挑選。",
+    "cat.scalp.k": "髮際線・頭皮",
+    "cat.scalp.d": "髮際線粉霧讓後退的邊界往前，頭皮 SMP 在毛囊之間補點，讓稀疏處看起來有密度。也會建議維持用的頭皮與養髮產品。",
+    "cat.line.k": "眼線",
+    "cat.line.d": "從睫毛之間幾乎看不出來的定義線，到眼尾柔和的微勾，讓眼神更明亮，而不是看得出一條畫上去的線。",
+    "cat.men.k": "男士眉",
+    "cat.men.d": "順著原本的毛流整理，只補足缺少的部分，看起來不刻意。",
+    "cat.lip.k": "唇部粉霧",
+    "cat.lip.d": "蒼白、暗沉或不均的唇色，回到清透自然的血色，像休息過後的唇，而不是塗上去的顏色。",
+    "cat.lash.k": "頂級翹睫",
+    "cat.lash.d": "從根部撐起、黑色調染，再加上睫毛保養。不需接睫，也不必天天刷睫毛膏。",
     "result.note": "皆為客人本人照片，並取得刊登同意。定色後的狀態會因膚質與術後照護而不同。",
     "fAll": "全部",
     "fBrow": "眉毛",
@@ -1827,13 +1632,6 @@
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "半永久化妝 · 首爾明洞 · 2010年起",
     "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "treat.note": "每項療程都附術後照護說明：當天怎麼洗臉、第一週要避開什麼，以及讓顏色更持久的保養方式。髮際線、頭皮與睫毛另會建議生長保養產品，歡迎於諮詢時詢問。",
-    "t6.name": "頭皮紋髮（SMP）",
-    "t6.sub": "稀疏處的修飾",
-    "t6.desc": "以細小色點柔化明顯的頭皮線條，讓稀疏的區域看起來更有髮量。",
-    "t7.name": "頂級翹睫",
-    "t7.sub": "撐起、染黑、養護",
-    "t7.desc": "從睫毛根部捲翹並染黑，並附生長養護建議 — 不需接睫毛，也不用天天刷睫毛膏。",
     "st1n": "2010",
     "st2n": "15,000+",
     "st3n": "6年",
@@ -1841,10 +1639,9 @@
   },
   "ko": {
     "meta.title": "제이제이뷰티랩 JJ BEAUTY LAB｜명동 반영구화장",
-    "meta.desc": "서울 명동 반영구화장 스튜디오 제이제이뷰티랩. 2010년부터 17년, 누적 15,000건 이상. 헤어스트록 브로우·네 가지 눈썹 기법 비교·아이라인·입술 블러싱·헤어라인 쉐이딩·두피 SMP·프리미엄 속눈썹 펌. 통증방지제 없이 편안한 무통증 시술, 영어·일본어·중국어 직접 응대.",
+    "meta.desc": "서울 명동 반영구화장 스튜디오 제이제이뷰티랩. 2010년부터 17년, 누적 15,000건 이상. 헤어스트록 브로우·아이라인·입술 블러싱·헤어라인 쉐이딩·두피 SMP·프리미엄 속눈썹 펌을 실제 전후 사진과 함께. 통증방지제 없이 편안한 무통증 시술, 영어·일본어·중국어 직접 응대.",
     "skip": "본문으로 건너뛰기",
     "nav.treat": "시술",
-    "nav.styles": "눈썹 스타일",
     "nav.result": "결과",
     "nav.career": "경력",
     "nav.picks": "추천템",
@@ -1854,50 +1651,28 @@
     "hero.title": "원래부터 <em>내 것</em>이던 눈썹.",
     "hero.lead": "명동 한복판에서 17년, 1만 5천 건이 넘는 시술을 손으로 해 왔습니다. 통증방지제 없이도 편안한 헤어스트록, 그리고 세상에 하나뿐인 얼굴을 위한 1:1 맞춤 디자인.",
     "hero.cta1": "예약하기",
-    "hero.cta2": "눈썹 스타일 보기",
+    "hero.cta2": "실제 결과",
     "hero.priceNote": "<b>가격은 문의 후 안내</b> — 예약 전에 카카오톡 · LINE · WhatsApp · WeChat · 인스타 DM으로 견적을 드립니다.",
     "hero.since": "2010년부터",
     "hero.caption": "헤어스트록 눈썹(자리 잡은 후) — Before로 바꿔 비교",
     "band": "무통증 시술 ✦ 통증방지제 없이 ✦ 누적 15,000건 이상 ✦ 1:1 맞춤 디자인 ✦ 명동 · 서울 ✦ 2010년부터",
-    "treat.eyebrow": "대표 시술",
-    "treat.title": "일곱 가지 시술,<br>한 가지 기준.",
-    "treat.lead": "모든 시술은 대면 상담과 얼굴에 맞춘 디자인에서 시작합니다. 색은 피부 얕은 층에 넣어 당일에는 부드럽고, 자리 잡을수록 더 자연스러워집니다.",
-    "t1.name": "아트메이크",
-    "t1.sub": "한 얼굴을 위해 그리는",
-    "t1.desc": "눈썹·아이라인·입술·헤어라인·두피를 한 사람의 얼굴에 맞춰 디자인하고 시술하는 작업 전체. 한 번에, 또는 여러 번에 나눠 진행합니다.",
-    "t2.name": "헤어스트록 브로우",
-    "t2.sub": "한 올씩 그리는 눈썹",
-    "t2.desc": "털을 한 올씩 그려 넣어 눈썹의 결을 되살립니다. 피부를 긁지 않아 출혈이 없고, 색이 덩어리로 보이지 않습니다.",
-    "t3.name": "아이라인 타투",
-    "t3.sub": "속눈썹 라인을 따라",
-    "t3.desc": "속눈썹 라인에 아주 가늘게 넣는 선. 거의 보이지 않는 자연스러움부터 눈꼬리의 부드러운 아웃라인까지.",
-    "t4.name": "입술 블러싱",
-    "t4.sub": "혈색을 되찾는",
-    "t4.desc": "창백하거나 어둡고 고르지 않은 입술 위에 얇게 올리는 색. 화장한 것이 아니라 편안해 보이는 입술이 됩니다.",
-    "t5.name": "헤어라인 쉐이딩",
-    "t5.sub": "헤어라인이 얇아진 곳에",
-    "t5.desc": "헤어라인을 따라 촘촘히 점을 찍어 밀려난 경계를 앞으로 당기고, 숱이 적은 곳이 있어 보이게 합니다.",
-    "styles.eyebrow": "눈썹 스타일 가이드",
-    "styles.title": "눈썹을 그리는 방법은 넷.<br>내 얼굴에 맞는 건 하나.",
-    "styles.lead": "눈썹은 네 가지 기법 중 하나로 그립니다. 색이 피부에 들어가는 깊이가 달라 통증·출혈, 그리고 일주일간의 세안 방법도 달라집니다.",
-    "styles.note": "어떤 게 맞을지 모르겠다면, 원장이 눈썹털과 피부를 보고 정하고 그 이유까지 설명해 드립니다.",
-    "styles.imgAlt": "헤어스트록·엠보·쉐딩·콤보 네 가지 눈썹 스타일을 대상·통증·애프터케어로 비교한 안내 이미지",
-    "styles.zoom": "이미지를 누르면 크게 볼 수 있어요",
-    "s1.name": "헤어스트록",
-    "s1.sub": "한 올씩, 상처 없이",
-    "s1.sum": "숱이 없어도 한 올씩 자연스럽게 · 무통 · 무출혈 · 당일 세안 가능",
-    "s2.name": "엠보(자연)",
-    "s2.sub": "일정한 선으로, 자연스럽게",
-    "s2.sum": "기존 모가 있는 분께 또렷한 결 · 약간의 통증 · 출혈 · 1주 물 닿기 주의",
-    "s3.name": "쉐딩",
-    "s3.sub": "파우더처럼 부드럽게",
-    "s3.sum": "숱이 적거나 기존 잔흔 커버 · 약간의 통증 · 출혈 · 며칠간 물 닿기 주의",
-    "s4.name": "콤보",
-    "s4.sub": "앞은 선, 뒤는 음영",
-    "s4.sum": "앞머리 결 + 뒤쪽 그라데이션 · 약간의 통증 · 출혈 · 며칠간 물 닿기 주의",
-    "result.eyebrow": "실제 결과",
-    "result.title": "비포와 애프터,<br>보정 없이.",
-    "result.lead": "아래 눈썹·헤어라인·아이라인·입술·속눈썹·두피는 모두 이 스튜디오에서 원장이 직접 시술한 것입니다. 카테고리를 눌러 골라 보세요.",
+    "treat.eyebrow": "시술 안내 · 실제 결과",
+    "treat.title": "일곱 가지 시술을<br>실제 결과로.",
+    "treat.lead": "모든 시술은 1:1 대면 상담과 얼굴에 맞춘 디자인에서 시작합니다. 카테고리를 누르면 그 시술이 무엇인지, 실제 전후 사진이 바로 아래에 이어집니다.",
+    "cat.all.k": "아트메이크 전체",
+    "cat.all.d": "1:1 대면 상담으로 얼굴에 맞춰 디자인하고, 색소는 피부 얕은 층에 넣어 통증과 출혈을 최소화합니다. 시술 후 케어 안내까지 드리며, 눈썹·아이라인·입술·헤어라인·두피를 한 번에 또는 나눠서 진행합니다.",
+    "cat.brow.k": "눈썹 · 헤어스트록 / 엠보 / 쉐딩 / 콤보",
+    "cat.brow.d": "한 올씩 그려 자연스러운 눈썹 결을 만드는 헤어스트록은 무통·무출혈에 당일 세안이 가능합니다. 엠보·쉐딩·콤보는 모질과 피부에 맞춰 선택합니다.",
+    "cat.scalp.k": "헤어라인 · 두피",
+    "cat.scalp.d": "헤어라인 쉐이딩은 후퇴한 경계를 앞으로 끌어오고, 두피 SMP는 모근 점을 채워 숱이 적은 부분에 자연스러운 밀도를 더합니다. 모발 케어 제품도 함께 안내합니다.",
+    "cat.line.k": "아이라인",
+    "cat.line.d": "속눈썹 사이 점막 라인부터 자연스러운 꼬리까지, 눈매를 또렷하게 열어주는 디자인. 그려 넣은 티가 나지 않게 합니다.",
+    "cat.men.k": "남성 눈썹",
+    "cat.men.d": "본연의 눈썹 결을 살려 필요한 부분만 채워 인위적이지 않게 정돈합니다.",
+    "cat.lip.k": "입술 블러싱",
+    "cat.lip.d": "창백하거나 어두운 입술 톤을 맑고 자연스러운 혈색으로 보정합니다. 화장한 느낌보다 편안히 쉰 듯한 색입니다.",
+    "cat.lash.k": "프리미엄 속눈썹펌",
+    "cat.lash.d": "뿌리부터 올려 블랙 틴트와 영양 케어까지 더합니다. 속눈썹 연장 없이, 매일 마스카라 없이 지낼 수 있습니다.",
     "result.note": "고객 본인 사진이며, 게시에 동의를 받았습니다. 자리 잡은 모습은 피부와 애프터케어에 따라 다릅니다.",
     "fAll": "전체",
     "fBrow": "눈썹",
@@ -2033,13 +1808,6 @@
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "반영구화장 · 서울 명동 · 2010년부터",
     "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
-    "treat.note": "모든 시술에 애프터케어를 함께 안내합니다. 당일 세안 방법, 첫 주에 피해야 할 것, 색을 오래 유지하는 피부관리 루틴까지. 헤어라인·두피·속눈썹은 생장 케어 제품도 함께 권해 드립니다.",
-    "t6.name": "두피 타투(SMP)",
-    "t6.sub": "숱이 고민인 곳에",
-    "t6.desc": "점 하나하나의 색으로 두피 라인을 부드럽게 채워, 숱이 있어 보이게 만듭니다.",
-    "t7.name": "프리미엄 속눈썹 펌",
-    "t7.sub": "올리고, 검게, 건강하게",
-    "t7.desc": "뿌리부터 말아 올리고 검게 염색한 뒤 생장 케어까지 안내합니다. 연장도, 매일의 마스카라도 필요 없습니다.",
     "st1n": "2010",
     "st2n": "15,000+",
     "st3n": "6년",
@@ -2241,6 +2009,7 @@
   /* ---- result gallery filter ---- */
   var filterButtons = document.querySelectorAll(".filters button");
   var figures = document.querySelectorAll(".gallery figure");
+  var catBlocks = document.querySelectorAll(".cat-block");
   filterButtons.forEach(function (b) {
     b.addEventListener("click", function () {
       var cat = b.getAttribute("data-cat");
@@ -2251,6 +2020,9 @@
         var show = cat === "all" || f.getAttribute("data-cat") === cat;
         if (show) { f.removeAttribute("hidden"); f.classList.add("in"); }
         else { f.setAttribute("hidden", ""); }
+      });
+      catBlocks.forEach(function (c) {
+        c.classList.toggle("is-on", c.getAttribute("data-cat") === cat);
       });
     });
   });
