@@ -382,8 +382,12 @@
   .career-grid figcaption{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--ink-soft)}
   .career-grid figcaption b{display:block;font-weight:400;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
   .career-grid figcaption span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .career-press{margin:clamp(16px,2.2vw,24px) 0 0;padding:12px clamp(16px,2vw,20px);border-left:2px solid var(--gold-soft);background:rgba(239,232,219,.55)}
-  .career-press q{display:block;margin:0;font-family:var(--serif);font-size:clamp(14px,1.45vw,16.5px);line-height:1.6;color:var(--ink)}
+  .career-press{display:grid;grid-template-columns:clamp(112px,13vw,150px) minmax(0,1fr);gap:clamp(14px,1.7vw,22px);align-items:start;margin:clamp(16px,2.2vw,24px) 0 0;padding:clamp(12px,1.5vw,16px);border-left:2px solid var(--gold-soft);background:rgba(239,232,219,.55)}
+  .career-press__thumb{width:100%;aspect-ratio:4/3}
+  .career-press figcaption{margin:0;min-width:0}
+  .career-press figcaption b{display:block;font-weight:400;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+  .career-press figcaption span{display:block;font-size:11.5px;line-height:1.65;color:var(--ink-soft)}
+  .career-press q{display:block;margin:9px 0 0;padding-top:9px;border-top:1px solid rgba(36,32,25,.10);font-family:var(--serif);font-size:clamp(13px,1.3vw,15.5px);line-height:1.62;color:var(--ink)}
   .career-press q::before{content:"“"}
   .career-press q::after{content:"”"}
 
@@ -395,6 +399,9 @@
   .lightbox__fig figcaption{max-width:62ch;text-align:center;color:rgba(243,236,223,.88);font-size:12px;line-height:1.7}
   .lightbox__fig figcaption b{display:block;font-weight:400;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:5px}
   .lightbox__fig figcaption span{display:block}
+  .lightbox__fig figcaption q{display:block;margin:9px 0 0;font-family:var(--serif);font-size:13.5px;line-height:1.65;color:rgba(243,236,223,.95)}
+  .lightbox__fig figcaption q::before{content:"“"}
+  .lightbox__fig figcaption q::after{content:"”"}
   .lightbox__count{font-size:9.5px;letter-spacing:.18em;color:rgba(243,236,223,.5)}
   .lightbox__bar{display:flex;align-items:center;justify-content:center;gap:18px}
   .lightbox button{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(243,236,223,.3);background:rgba(0,0,0,.32);color:#F3ECDF;cursor:pointer;transition:background .2s ease,border-color .2s ease}
@@ -550,6 +557,9 @@
     .style-grid{grid-template-columns:1fr}
     .career-grid{grid-template-columns:repeat(2,1fr);gap:10px}
     .career-grid figcaption{font-size:10.5px;line-height:1.5}
+    .career-press{grid-template-columns:clamp(84px,22vw,108px) minmax(0,1fr);gap:12px;padding:12px}
+    .career-press figcaption span{font-size:10.5px;line-height:1.55}
+    .career-press q{font-size:12.5px;margin-top:8px;padding-top:8px}
     .lightbox__fig img{max-width:92vw;max-height:68vh}
   }
   @media (max-width:620px){
@@ -1003,9 +1013,9 @@
         </figure>
         <figure class="reveal">
           <button class="career-thumb" type="button" data-full="assets/c-05.jpg">
-            <img src="assets/c-05-t.jpg" width="1100" height="898" alt="A closer frame of the Huamei team on the 20th-anniversary stage" loading="lazy">
+            <img src="assets/c-05-t.jpg" width="1179" height="786" alt="The director, second from right, with the Huamei party on stage at Chongqing Huamei's Pageant of Art Face Carving VIP Gala" loading="lazy">
           </button>
-          <figcaption><b data-i18n="c5.t">Huamei · anniversary stage</b><span data-i18n="c5.d">Seven from the Huamei team on the anniversary stage, the director at far left.</span></figcaption>
+          <figcaption><b data-i18n="c5.t">Huamei · VIP Gala</b><span data-i18n="c5.d">On stage at Chongqing Huamei's Pageant of Art Face Carving VIP Gala (second from right).</span></figcaption>
         </figure>
         <figure class="reveal">
           <button class="career-thumb" type="button" data-full="assets/c-06.jpg">
@@ -1038,16 +1048,23 @@
           <figcaption><b data-i18n="c8.t">Huamei · introduction card</b><span data-i18n="c8.d">Huamei's card for the director: Korea's semi-permanent trendsetter, member of the international semi-permanent artists' association.</span></figcaption>
         </figure>
         <figure class="reveal">
-          <button class="career-thumb" type="button" data-full="assets/c-04.jpg">
-            <img src="assets/c-04-t.jpg" width="1179" height="1167" alt="Search results from cq.xinhuanet.com in 2016 introducing the Korean semi-permanent master Lee Jin-mok" loading="lazy" style="object-position:50% 35%">
+          <button class="career-thumb" type="button" data-full="assets/c-09.jpg">
+            <img src="assets/c-09-t.jpg" width="640" height="480" alt="The director's card on Goldeneye Korea's family page: Goldeneye logo, Levels A–D in Korea and Germany, and the LEE JIN MOK name plate" loading="lazy">
           </button>
-          <figcaption><b data-i18n="c4.t">Xinhua, Chongqing · 2016</b><span data-i18n="c4.d">Three articles across 2016 on cq.xinhuanet.com introduced the Korean semi-permanent master — January, March and July.</span></figcaption>
+          <figcaption><b data-i18n="c9.t">Goldeneye KOREA Family</b><span data-i18n="c9.d">Korea/Germany trained — diploma for certified graduates only (A–D).</span></figcaption>
         </figure>
       </div>
 
-      <div class="career-press reveal">
-        <q data-i18n="c4.q">The Korean semi-permanent expert, Professor Lee Jin-mok, will do my eyeliner herself — this is the photo from our consultation.</q>
-      </div>
+      <figure class="career-press reveal">
+        <button class="career-thumb career-press__thumb" type="button" data-full="assets/c-04.jpg">
+          <img src="assets/c-04-t.jpg" width="1179" height="1167" alt="Search results from cq.xinhuanet.com in 2016 introducing the Korean semi-permanent master Lee Jin-mok" loading="lazy" style="object-position:50% 35%">
+        </button>
+        <figcaption>
+          <b data-i18n="c4.t">Xinhua, Chongqing · 2016</b>
+          <span data-i18n="c4.d">Three articles across 2016 on cq.xinhuanet.com introduced the Korean semi-permanent master — January, March and July.</span>
+          <q data-i18n="c4.q">The Korean semi-permanent expert, Professor Lee Jin-mok, will do my eyeliner herself — this is the photo from our consultation.</q>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1321,6 +1338,8 @@
     "st4l": "Moved to Myeongdong",
     "c1.t": "Chongqing Huamei · 20th anniversary",
     "c1.d": "The Huamei team on stage at the 20th-anniversary gala, held with Lang Lang's music-sharing event.",
+    "c5.t": "Huamei · VIP Gala",
+    "c5.d": "On stage at Chongqing Huamei's Pageant of Art Face Carving VIP Gala (second from right).",
     "c2.t": "Huamei · design consultation",
     "c2.d": "In the hospital's white coat, drawing the shape on a guest's face before the procedure.",
     "c3.t": "Huamei · eyeliner design",
@@ -1328,14 +1347,14 @@
     "c4.t": "Xinhua, Chongqing · 2016",
     "c4.d": "Three 2016 articles on cq.xinhuanet.com introduced the Korean semi-permanent master.",
     "c4.q": "The Korean semi-permanent expert, Professor Lee Jin-mok, will do my eyeliner herself — this is the photo from our consultation.",
-    "c5.t": "Huamei · anniversary stage",
-    "c5.d": "Seven from the Huamei team on the anniversary stage, the director at far left.",
     "c6.t": "Huamei · commemorative photo",
     "c6.d": "The director, right, with Huamei colleagues on the anniversary.",
     "c7.t": "Huamei · brow design on stage",
     "c7.d": "A guest's brow shape designed live on stage at a Huamei event.",
     "c8.t": "Huamei · introduction card",
     "c8.d": "As Huamei introduced the director: Korea's semi-permanent trendsetter.",
+    "c9.t": "Goldeneye KOREA Family",
+    "c9.d": "Korea/Germany trained — diploma for certified graduates only (A–D).",
     "why.eyebrow": "Why JJ BEAUTY LAB",
     "why.title": "Seventeen years of hands that know the face.",
     "why.note": "One director, one guest at a time — consultation, design and procedure all done by the same hands.",
@@ -1537,6 +1556,8 @@
     "st4l": "明洞へ移転",
     "c1.t": "重慶華美・20周年",
     "c1.d": "華美チームと登壇した20周年記念式典（郎朗ミュージックシェア会）。",
+    "c5.t": "華美・VIP盛典",
+    "c5.d": "重慶華美「芸術面彫節VIP盛典」のステージにて（右から2番目）。",
     "c2.t": "華美・デザインカウンセリング",
     "c2.d": "病院の白衣で、施術前にお客様の顔に形を描く。",
     "c3.t": "華美・アイラインのデザイン",
@@ -1544,14 +1565,14 @@
     "c4.t": "新華網・重慶／2016",
     "c4.d": "2016年に cq.xinhuanet.com が三度紹介した韓国アートメイク講師。",
     "c4.q": "韓国のアートメイク専門家、李進牧（イ・ジンモク）教授が私のアイラインを直接施術してくれます — これは術前カウンセリングの写真です。",
-    "c5.t": "華美・20周年のステージ",
-    "c5.d": "20周年のステージに並ぶ華美チーム7名。いちばん左が院長。",
     "c6.t": "華美・記念撮影",
     "c6.d": "記念行事で華美の関係者と。右端が院長。",
     "c7.t": "華美・ステージでの眉デザイン",
     "c7.d": "華美のイベントで、お客様の眉をステージで実演デザイン。",
     "c8.t": "華美・紹介カード",
     "c8.d": "華美の紹介カード。「韓国アートメイクのトレンドリーダー」。",
+    "c9.t": "Goldeneye KOREA Family",
+    "c9.d": "韓国・ドイツ修了の認定生のみディプロマ可（A〜D）。",
     "why.eyebrow": "JJ BEAUTY LABが選ばれる理由",
     "why.title": "顔を知る手が、17年。",
     "why.note": "院長ひとり、お客様ひとりずつ。カウンセリングもデザインも施術も、同じ手で行います。",
@@ -1753,6 +1774,8 @@
     "st4l": "遷至明洞",
     "c1.t": "重慶華美・20週年",
     "c1.d": "與華美團隊一同出席20週年慶典（郎朗音樂分享會）。",
+    "c5.t": "華美・VIP盛典",
+    "c5.d": "重慶華美「藝術面雕節VIP盛典」舞台合影（右二為院長）。",
     "c2.t": "華美・設計諮詢",
     "c2.d": "穿著醫院白袍，在施作前於客人臉上畫出設計。",
     "c3.t": "華美・眼線設計",
@@ -1760,14 +1783,14 @@
     "c4.t": "新華網・重慶／2016",
     "c4.d": "2016年 cq.xinhuanet.com 三度介紹這位韓國半永久講師。",
     "c4.q": "韓國半永久紋繡專家李進牧教授要給我親自做半永久美瞳線哦，這是術前溝通的照片！",
-    "c5.t": "華美・20週年舞台",
-    "c5.d": "20週年舞台上並排的華美團隊七人，最左側為院長。",
     "c6.t": "華美・紀念合影",
     "c6.d": "於週年活動與華美同仁合影，右側為院長。",
     "c7.t": "華美・舞台眉型設計",
     "c7.d": "在華美活動現場為客人示範眉型設計。",
     "c8.t": "華美・介紹卡",
     "c8.d": "華美製作的介紹卡：「韓國半永久流行風向標」。",
+    "c9.t": "Goldeneye KOREA Family",
+    "c9.d": "韓國・德國課程結業且經認可，方可使用文憑（A–D）。",
     "why.eyebrow": "為什麼選擇 JJ BEAUTY LAB",
     "why.title": "17年，懂臉的一雙手。",
     "why.note": "一位院長、一次只服務一位客人。諮詢、設計與施作，全由同一雙手完成。",
@@ -1969,6 +1992,8 @@
     "st4l": "명동으로 이전",
     "c1.t": "충칭 화메이 · 20주년",
     "c1.d": "20주년 기념 행사(랑랑 음악 공유회)에 화메이 팀과 함께 선 무대.",
+    "c5.t": "화메이 · VIP 성전",
+    "c5.d": "충칭 화메이 '예술면조절 VIP 성전' 무대에 함께 선 원장(오른쪽 두 번째).",
     "c2.t": "화메이 · 디자인 상담",
     "c2.d": "병원 가운을 입고 시술 전 고객 얼굴에 디자인을 그리는 모습.",
     "c3.t": "화메이 · 아이라인 디자인",
@@ -1976,14 +2001,14 @@
     "c4.t": "신화망 · 충칭 / 2016",
     "c4.d": "2016년 cq.xinhuanet.com이 세 차례 소개한 한국 반영구 마스터.",
     "c4.q": "한국 반영구 문수 전문가 이진목 교수님이 제 아이라인을 직접 시술해 주신대요 — 이건 시술 전 상담 사진이에요!",
-    "c5.t": "화메이 · 20주년 무대",
-    "c5.d": "20주년 무대의 화메이 팀 일곱 명, 맨 왼쪽이 원장.",
     "c6.t": "화메이 · 기념 촬영",
     "c6.d": "행사 때 화메이 관계자들과 함께. 오른쪽이 원장.",
     "c7.t": "화메이 · 무대 눈썹 디자인",
     "c7.d": "화메이 행사에서 고객의 눈썹을 무대에서 직접 디자인.",
     "c8.t": "화메이 · 소개 카드",
     "c8.d": "화메이가 소개한 카드 — '한국 반영구 유행의 기준'.",
+    "c9.t": "Goldeneye KOREA Family",
+    "c9.d": "한국·독일 교육 이수, 인정생만 디플로마 활용(A~D).",
     "why.eyebrow": "제이제이뷰티랩인 이유",
     "why.title": "얼굴을 아는 손, 17년.",
     "why.note": "원장 한 사람, 손님 한 분씩. 상담도 디자인도 시술도 같은 손으로 합니다.",
