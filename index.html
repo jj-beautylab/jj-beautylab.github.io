@@ -290,6 +290,9 @@
   .head-split.wide{grid-template-columns:1.12fr .88fr}
   /* the note that answers the chosen filter, right under the filter buttons */
   #result{scroll-margin-top:84px}
+  /* the reserve card is a div, not a section, so the shared section rule above never reached it:
+     arriving at /#reserve (the Google booking link) put its heading under the sticky header */
+  #reserve{scroll-margin-top:84px}
   .cat-box{
     position:relative;margin:0 0 clamp(20px,3vw,28px);
     padding:clamp(14px,1.9vw,18px) clamp(16px,2.2vw,22px);
