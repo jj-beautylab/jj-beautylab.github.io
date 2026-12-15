@@ -497,6 +497,7 @@
     transition:border-color .25s ease,box-shadow .25s ease;
   }
   .vip-modal__pin:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,143,87,.15)}
+  .vip-modal__pin::placeholder{color:rgba(124,114,100,.42);letter-spacing:.5em;text-indent:.5em}
   .vip-modal__pin.is-bad{border-color:#B4564C;box-shadow:0 0 0 3px rgba(180,86,76,.13)}
   .vip-modal__pin.shake{animation:vipShake .42s cubic-bezier(.36,.07,.19,.97) both}
   @keyframes vipShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
@@ -1130,7 +1131,7 @@
     <p class="vip-modal__sub" data-i18n="vip.sub">Enter the 4-digit code you were given.</p>
     <form id="vip-form" novalidate>
       <label class="sr-only" for="vip-pin" data-i18n="vip.label">4-digit code</label>
-      <input class="vip-modal__pin" id="vip-pin" name="vip-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="vip-err">
+      <input class="vip-modal__pin" id="vip-pin" name="vip-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="vip-err" placeholder="••••">
       <p class="vip-modal__err" id="vip-err" role="alert" data-i18n="vip.err">That code isn’t right.</p>
       <div class="vip-modal__row">
         <button type="button" class="vip-modal__cancel" data-vip-close data-i18n="vip.cancel">Cancel</button>
