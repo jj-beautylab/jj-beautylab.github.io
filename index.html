@@ -460,6 +460,59 @@
   .foot .right a:hover,.foot .right a:focus-visible,.foot .right button:hover,.foot .right button:focus-visible{color:var(--gold)}
   .foot .copy{font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:14px}
 
+  /* ---------- VIP entry (footer, deliberately quiet) ---------- */
+  .foot .right .vip-enter{
+    display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:3px 0;
+    background:none;border:0;font-family:inherit;font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:color .25s ease,opacity .25s ease;
+  }
+  .foot .right .vip-enter .vk{font-size:9px;letter-spacing:0;opacity:.85}
+  .foot .right .vip-enter:hover,.foot .right .vip-enter:focus-visible{color:var(--gold);opacity:1}
+  .foot .right .vip-enter:focus-visible{outline:1px solid rgba(176,143,87,.6);outline-offset:3px}
+
+  /* ---------- VIP passcode modal ---------- */
+  .vip-modal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:22px}
+  .vip-modal.is-open{display:flex}
+  .vip-modal__backdrop{position:absolute;inset:0;background:rgba(20,17,12,.6)}
+  .vip-modal__box{
+    position:relative;width:min(318px,100%);background:var(--ivory);border:1px solid rgba(36,32,25,.12);
+    box-shadow:0 30px 70px -34px rgba(15,12,8,.72);padding:26px 24px 22px;text-align:center;
+    animation:vipIn .26s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes vipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.vip-modal__box{animation:none}.vip-modal__pin.shake{animation:none}}
+  .vip-modal__close{
+    position:absolute;top:4px;right:4px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    background:none;border:0;padding:0;font-size:19px;line-height:1;color:var(--muted);cursor:pointer;
+  }
+  .vip-modal__close:hover,.vip-modal__close:focus-visible{color:var(--ink)}
+  .vip-modal__kicker{margin:0 0 9px;font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .vip-modal h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;margin:0 0 7px;letter-spacing:.01em}
+  .vip-modal__sub{margin:0 0 17px;font-size:11px;line-height:1.65;letter-spacing:.03em;color:var(--muted)}
+  .vip-modal__pin{
+    display:block;width:150px;margin:0 auto;padding:11px 8px;border-radius:0;
+    font-family:var(--sans);font-size:21px;letter-spacing:.5em;text-indent:.5em;text-align:center;
+    color:var(--ink);background:#fff;border:1px solid rgba(36,32,25,.18);
+    transition:border-color .25s ease,box-shadow .25s ease;
+  }
+  .vip-modal__pin:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,143,87,.15)}
+  .vip-modal__pin.is-bad{border-color:#B4564C;box-shadow:0 0 0 3px rgba(180,86,76,.13)}
+  .vip-modal__pin.shake{animation:vipShake .42s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes vipShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+  .vip-modal__err{margin:9px 0 0;font-size:10.5px;letter-spacing:.03em;line-height:1.5;color:#B4564C;visibility:hidden}
+  .vip-modal__err.on{visibility:visible}
+  .vip-modal__row{display:flex;gap:9px;margin-top:18px}
+  .vip-modal__row button{
+    flex:1;padding:11px 8px;font-family:inherit;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;
+    border:1px solid rgba(36,32,25,.2);background:none;color:var(--ink-soft);
+    transition:border-color .22s ease,color .22s ease,background .22s ease;
+  }
+  .vip-modal__row button:hover,.vip-modal__row button:focus-visible{outline:none;border-color:rgba(36,32,25,.42);color:var(--ink)}
+  .vip-modal__row .vip-modal__go{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .vip-modal__row .vip-modal__go:hover,.vip-modal__row .vip-modal__go:focus-visible{background:#3A342A;border-color:#3A342A;color:#fff}
+  .vip-modal__row .vip-modal__go[disabled]{opacity:.55;cursor:default}
+
   /* ---------- WeChat QR modal ---------- */
   .qr-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,32px)}
   .qr-modal.is-open{display:flex}
@@ -1063,9 +1116,29 @@
       <a data-wa href="https://wa.me/821047585658" target="_blank" rel="noopener">WhatsApp</a>
       <button type="button" data-wechat aria-haspopup="dialog" aria-controls="wechat-modal">WeChat</button>
       <p class="copy" data-i18n="footer.rights">© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.</p>
+      <button type="button" class="vip-enter" data-vip-open aria-haspopup="dialog" aria-controls="vip-modal" data-i18n-aria-label="vip.open"><span class="vk" aria-hidden="true">🔒</span><span>VIP</span></button>
     </div>
   </div>
 </footer>
+
+<div class="vip-modal" id="vip-modal" aria-hidden="true">
+  <div class="vip-modal__backdrop" data-vip-close></div>
+  <div class="vip-modal__box" role="dialog" aria-modal="true" aria-labelledby="vip-modal-title">
+    <button type="button" class="vip-modal__close" data-vip-close><span aria-hidden="true">×</span><span class="sr-only" data-i18n="vip.close">Close</span></button>
+    <p class="vip-modal__kicker">JJ BEAUTY LAB</p>
+    <h2 id="vip-modal-title" data-i18n="vip.title">VIP access</h2>
+    <p class="vip-modal__sub" data-i18n="vip.sub">Enter the 4-digit code you were given.</p>
+    <form id="vip-form" novalidate>
+      <label class="sr-only" for="vip-pin" data-i18n="vip.label">4-digit code</label>
+      <input class="vip-modal__pin" id="vip-pin" name="vip-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="vip-err">
+      <p class="vip-modal__err" id="vip-err" role="alert" data-i18n="vip.err">That code isn’t right.</p>
+      <div class="vip-modal__row">
+        <button type="button" class="vip-modal__cancel" data-vip-close data-i18n="vip.cancel">Cancel</button>
+        <button type="submit" class="vip-modal__go" data-i18n="vip.enter">Enter</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div class="qr-modal" id="wechat-modal" aria-hidden="true">
   <div class="qr-modal__backdrop" data-qr-close></div>
@@ -1262,7 +1335,15 @@
     "ch.call": "Call the studio",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "Semi-permanent makeup · Myeongdong, Seoul · since 2010",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
+    "vip.open": "Open the private VIP guide",
+    "vip.title": "VIP access",
+    "vip.sub": "Enter the 4-digit code you were given.",
+    "vip.label": "4-digit VIP code",
+    "vip.enter": "Enter",
+    "vip.cancel": "Cancel",
+    "vip.close": "Close",
+    "vip.err": "That code isn’t right."
   },
   "ja": {
     "meta.title": "JJ BEAUTY LAB｜明洞のアートメイク（ソウル）",
@@ -1429,7 +1510,15 @@
     "ch.call": "お電話",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "アートメイク · 明洞・ソウル · 2010年から",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
+    "vip.open": "VIP専用ページを開く",
+    "vip.title": "VIP専用",
+    "vip.sub": "ご案内した4桁の番号を入力してください。",
+    "vip.label": "VIP用4桁の番号",
+    "vip.enter": "入る",
+    "vip.cancel": "キャンセル",
+    "vip.close": "閉じる",
+    "vip.err": "番号が違います。"
   },
   "zh": {
     "meta.title": "JJ BEAUTY LAB｜首爾明洞半永久化妝",
@@ -1596,7 +1685,15 @@
     "ch.call": "電話預約",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "半永久化妝 · 首爾明洞 · 2010年起",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
+    "vip.open": "開啟 VIP 專屬頁面",
+    "vip.title": "VIP 專屬",
+    "vip.sub": "請輸入您收到的 4 位數代碼。",
+    "vip.label": "VIP 4 位數代碼",
+    "vip.enter": "進入",
+    "vip.cancel": "取消",
+    "vip.close": "關閉",
+    "vip.err": "代碼不正確。"
   },
   "ko": {
     "meta.title": "제이제이뷰티랩 JJ BEAUTY LAB｜명동 반영구화장",
@@ -1763,7 +1860,15 @@
     "ch.call": "전화 예약",
     "ch.callSub": "0507-1331-5658",
     "footer.tagline": "반영구화장 · 서울 명동 · 2010년부터",
-    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved."
+    "footer.rights": "© 2026 JJ BEAUTY LAB · 제이제이뷰티랩. All rights reserved.",
+    "vip.open": "VIP 전용 페이지 열기",
+    "vip.title": "VIP 전용",
+    "vip.sub": "안내받은 4자리 번호를 입력해 주세요.",
+    "vip.label": "VIP 4자리 번호",
+    "vip.enter": "입장",
+    "vip.cancel": "취소",
+    "vip.close": "닫기",
+    "vip.err": "비밀번호가 맞지 않습니다."
   }
 }
 </script>
@@ -1799,6 +1904,10 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       var a = d[el.getAttribute("data-i18n-alt")];
       if (a != null) el.setAttribute("alt", a);
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
+      var a = d[el.getAttribute("data-i18n-aria-label")];
+      if (a != null) el.setAttribute("aria-label", a);
     });
     if (d["meta.title"]) document.title = d["meta.title"];
     var md = document.querySelector('meta[name="description"]');
@@ -1884,6 +1993,126 @@
       if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); closeWx(); return; }
       if (e.key === "Tab" && wxBox) {
         var f = wxBox.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* ---- VIP passcode modal ---- */
+  var vipModal = document.getElementById("vip-modal");
+  if (vipModal) {
+    /* only the SHA-256 of the 4-digit code sits in this file; the real content
+       stays encrypted inside /vip/, so a wrong code never leaves the homepage. */
+    var VIP_HASH = "8ecb5bcd8cd84cc3ffc6f5dc3076d81c0a457a6bd4b305a33f318b623d701c2e";
+    var VIP_STORE = "jjb-vip-pin";   /* shared with /vip/ — same origin, same tab */
+    var vipBox = vipModal.querySelector(".vip-modal__box");
+    var vipInput = document.getElementById("vip-pin");
+    var vipForm = document.getElementById("vip-form");
+    var vipErr = document.getElementById("vip-err");
+    var vipGo = vipModal.querySelector(".vip-modal__go");
+    var vipLastFocus = null, vipBusy = false;
+
+    var hex = function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    };
+    var sha256 = function (str) {
+      var c = window.crypto && window.crypto.subtle;
+      if (!c) return Promise.resolve(null);
+      return c.digest("SHA-256", new TextEncoder().encode(str)).then(hex);
+    };
+    var vipClearErr = function () {
+      if (vipErr) { vipErr.classList.remove("on"); }
+      if (vipInput) vipInput.classList.remove("is-bad", "shake");
+    };
+    var vipShowErr = function () {
+      if (vipInput) {
+        vipInput.value = "";
+        vipInput.classList.add("is-bad");
+        vipInput.classList.remove("shake");
+        void vipInput.offsetWidth;
+        vipInput.classList.add("shake");
+      }
+      if (vipErr) vipErr.classList.add("on");
+      if (vipInput) vipInput.focus({ preventScroll: true });
+    };
+
+    var openVip = function () {
+      vipLastFocus = document.activeElement;
+      vipModal.classList.add("is-open");
+      vipModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("qr-lock");
+      vipClearErr();
+      if (vipInput) { vipInput.value = ""; vipInput.focus({ preventScroll: true }); }
+    };
+    var closeVip = function () {
+      if (!vipModal.classList.contains("is-open")) return;
+      vipModal.classList.remove("is-open");
+      vipModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("qr-lock");
+      vipClearErr();
+      if (vipInput) vipInput.value = "";
+      if (vipLastFocus && vipLastFocus.focus) vipLastFocus.focus();
+    };
+
+    var submitVip = function () {
+      if (vipBusy || !vipInput) return;
+      var code = vipInput.value;
+      if (code.length !== 4) { vipInput.focus({ preventScroll: true }); return; }
+      vipBusy = true;
+      if (vipGo) vipGo.disabled = true;
+      vipClearErr();
+      sha256(code).then(function (h) {
+        if (h === null) {
+          /* no Web Crypto (http fallback): let /vip/ ask for the code itself */
+          window.location.href = "./vip/";
+          return;
+        }
+        if (h !== VIP_HASH) {
+          vipBusy = false;
+          if (vipGo) vipGo.disabled = false;
+          vipShowErr();
+          return;
+        }
+        try { window.sessionStorage.setItem(VIP_STORE, code); } catch (e) {}
+        window.location.href = "./vip/";
+      }).catch(function () {
+        vipBusy = false;
+        if (vipGo) vipGo.disabled = false;
+        vipShowErr();
+      });
+    };
+
+    document.querySelectorAll("[data-vip-open]").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); openVip(); });
+    });
+    vipModal.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === vipModal || (t && t.closest && t.closest("[data-vip-close]"))) closeVip();
+    });
+    if (vipForm) {
+      vipForm.addEventListener("submit", function (e) { e.preventDefault(); submitVip(); });
+    }
+    if (vipInput) {
+      vipInput.addEventListener("input", function () {
+        var v = vipInput.value.replace(/\D/g, "").slice(0, 4);
+        if (v !== vipInput.value) vipInput.value = v;
+        vipClearErr();
+        if (v.length === 4) submitVip();
+      });
+      vipInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); submitVip(); }
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (!vipModal.classList.contains("is-open")) return;
+      if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); closeVip(); return; }
+      if (e.key === "Tab" && vipBox) {
+        var f = vipBox.querySelectorAll('button:not([disabled]), [href], input, [tabindex]:not([tabindex="-1"])');
         if (!f.length) return;
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
