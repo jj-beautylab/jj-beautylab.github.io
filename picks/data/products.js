@@ -21,7 +21,7 @@
    ===================================================================== */
 
 window.JJ_PICKS = {
-  updated: "2026-12-11",
+  updated: "2026-12-16",
 
   categories: [
     {
@@ -31,6 +31,15 @@ window.JJ_PICKS = {
         en: "Winter dry-skin essentials",
         ja: "冬の乾燥肌の必需品",
         zh: "冬季乾燥肌必備"
+      }
+    }
+    ,{
+      id: "base",
+      label: {
+        ko: "베이스 메이크업",
+        en: "Base makeup",
+        ja: "ベースメイク",
+        zh: "底妝"
       }
     }
     /* 다음 카테고리 예시
@@ -213,6 +222,74 @@ window.JJ_PICKS = {
         { type: "official", url: "https://glowishere.co.kr/product/detail.html?product_no=88" }
       ],
       search: { naver: "글로우 알로에 배리어 서포트 크림" }
+    },
+
+    /* 6 ---------------------------------------------------------------- */
+    {
+      id: "fillimilli-bosongfit-brush-831",
+      category: "base",
+      brand: "Fillimilli",
+      brandKo: "필리밀리",
+      size: { ko: "브러시 831 + 퍼프 듀오 세트", en: "Brush 831 + puff duo set", ja: "ブラシ831＋パフデュオセット", zh: "刷具831＋粉撲組" },
+      image: "assets/fillimilli-bosongfit-brush-831-puff-duo.jpg",
+      imgPos: "50% 50%",
+      name: {
+        ko: "보송핏브러시831 & 퍼프듀오",
+        en: "Bosongfit Brush 831 & Puff Duo",
+        ja: "ボソンフィット ブラシ831＆パフデュオ",
+        zh: "輕柔貼合刷具831＆粉撲組"
+      },
+      priceHint: { ko: "1만원대", en: "around ₩11,000", ja: "約1万1千ウォン", zh: "約1.1萬韓元" },
+      tags: {
+        ko: ["파운데이션 브러시", "보송 밀착"],
+        en: ["Foundation brush", "Soft, even laydown"],
+        ja: ["ファンデブラシ", "ふんわり密着"],
+        zh: ["粉底刷", "輕柔服貼"]
+      },
+      comment: {
+        ko: "원장이 직접 구매 후 에스티로더 파운데이션과 찰떡궁합",
+        en: "I bought this myself — a perfect pairing with the Estée Lauder foundation.",
+        ja: "院長が実際に購入し、エスティローダーのファンデーションと相性抜群です。",
+        zh: "院長親自購買，和雅詩蘭黛粉底液超搭。"
+      },
+      links: [
+        { type: "oliveyoung", url: "https://oy.run/XDnL8xqD602vgw" }
+      ],
+      search: { naver: "필리밀리 보송핏브러시831 퍼프듀오" }
+    },
+
+    /* 7 ---------------------------------------------------------------- */
+    {
+      id: "thesaem-cover-perfection-concealer-pencil",
+      category: "base",
+      brand: "THE SAEM",
+      brandKo: "더샘",
+      size: { ko: "1호 클리어 베이지", en: "No. 1 Clear Beige", ja: "1号 クリアベージュ", zh: "1號 清透米色" },
+      image: "assets/thesaem-cover-perfection-concealer-pencil.jpg",
+      imgPos: "50% 50%",
+      name: {
+        ko: "커버 퍼펙션 컨실러 펜슬",
+        en: "Cover Perfection Concealer Pencil",
+        ja: "カバーパーフェクション コンシーラーペンシル",
+        zh: "Cover Perfection 遮瑕筆"
+      },
+      priceHint: { ko: "6천원대", en: "around ₩6,300", ja: "約6千3百ウォン", zh: "約6,300韓元" },
+      tags: {
+        ko: ["잡티 커버", "펜슬형"],
+        en: ["Spot cover", "Pencil type"],
+        ja: ["スポットカバー", "ペンシルタイプ"],
+        zh: ["斑點遮瑕", "筆型"]
+      },
+      comment: {
+        ko: "잡티 커버의 완벽한 커버력. 1호 클리어 베이지 추천",
+        en: "The most complete cover for spots. I recommend No. 1 Clear Beige.",
+        ja: "シミ・ニキビ跡をしっかりカバー。1号クリアベージュがおすすめです。",
+        zh: "遮瑕力很完整。推薦1號清透米色。"
+      },
+      links: [
+        { type: "oliveyoung", url: "https://oy.run/WakKAjJ8WNiOdJ" }
+      ],
+      search: { naver: "더샘 커버 퍼펙션 컨실러 펜슬 1호 클리어베이지" }
     }
   ]
 };
