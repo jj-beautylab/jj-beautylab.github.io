@@ -695,7 +695,7 @@
             '<div class="p-brand"><b>' + brand + "</b><span>" + esc(typeof p.size === "string" ? p.size : pick(p.size)) + "</span></div>" +
             '<h2 class="p-name">' + esc(pick(p.name)) + "</h2>" +
             (tags ? '<ul class="p-tags">' + tags + "</ul>" : "") +
-            '<div class="p-comment"><span class="who">' + esc(t("card.director")) + "</span><p title=\"" + esc(pick(p.comment)) + "\">" + esc(pick(p.comment)) + "</p></div>" +
+            '<div class="p-comment"><span class="who">' + esc(t("card.director")) + "</span><p" + (p.commentShort ? ' style="display:block;-webkit-line-clamp:unset"' : "") + ' title="' + esc(pick(p.comment)) + '">' + esc(pick(p.comment)) + "</p></div>" +
             '<p class="p-price">' + esc(t("card.price")) + " <b>" + esc(pick(p.priceHint)) + "</b> · " + esc(t("card.priceNote")) + "</p>" +
             '<div class="p-links">' + buy + "</div>" +
           "</div>" +
