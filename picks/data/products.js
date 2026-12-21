@@ -53,6 +53,15 @@ window.JJ_PICKS = {
         zh: "眼妝"
       }
     }
+    ,{
+      id: "body",
+      label: {
+        ko: "바디 케어",
+        en: "Body care",
+        ja: "ボディケア",
+        zh: "身體保養"
+      }
+    }
     /* 다음 카테고리 예시
     ,{ id: "pigments", label: { ko: "색소", en: "Pigments", ja: "色素", zh: "色料" } }
     */
@@ -337,6 +346,40 @@ window.JJ_PICKS = {
         { type: "oliveyoung", url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000238632" }
       ],
       search: { naver: "에뛰드 컬 픽스 마스카라 1+1" }
+    },
+
+    /* 9 ---------------------------------------------------------------- */
+    {
+      id: "illiyoon-ato-top-to-toe-wash",
+      category: "body",
+      brand: "ILLIYOON",
+      brandKo: "일리윤",
+      size: { ko: "625ml + 500ml 리필 어워즈 기획", en: "625 ml + 500 ml refill Awards set", ja: "625ml＋500ml リフィル アワードセット", zh: "625ml＋500ml 補充包 大賞限定組" },
+      image: "assets/illiyoon-ato-top-to-toe-wash.jpg",
+      imgPos: "50% 50%",
+      name: {
+        ko: "세라마이드 아토 6.0 탑투토워시 어워즈 기획",
+        en: "Ceramide Ato 6.0 Top to Toe Wash Awards Set",
+        ja: "セラミド アト 6.0 トップトゥトゥウォッシュ アワードセット",
+        zh: "Ceramide Ato 6.0 頂級全身沐浴乳 大賞限定組"
+      },
+      priceHint: { ko: "1만 4천원대", en: "around ₩14,000", ja: "約1万4千ウォン", zh: "約1.4萬韓元" },
+      tags: {
+        ko: ["각질 건성피부", "순한 보습"],
+        en: ["Flaky dry skin", "Gentle moisture"],
+        ja: ["乾燥・角質ケア", "やさしい保湿"],
+        zh: ["乾燥角質", "溫和保濕"]
+      },
+      comment: {
+        ko: "각질 많은 건성 피부에 딱입니다. 얼굴부터 몸까지 한 번에 쓸 수 있는 순한 보습 탑투토워시라, 샤워 후 당김 없이 매끄럽게 마무리됩니다. 625ml에 리필 500ml까지 들어간 어워즈 기획입니다.",
+        en: "Made for dry skin with lots of flaking. This gentle, hydrating top-to-toe wash covers face and body in one step, so skin feels smooth after a shower without tightness. The Awards set adds a 500 ml refill to the 625 ml bottle.",
+        ja: "角質の多い乾燥肌にぴったり。顔から体まで一度に洗えるやさしい保湿のトップトゥトゥウォッシュで、洗い上がりはつっぱらずなめらか。625mlに500mlリフィルが付いたアワード限定セットです。",
+        zh: "很適合角質多、乾燥的乾性肌。從臉到身體一瓶搞定的溫和保濕全效沐浴乳，洗完不緊繃、觸感柔滑。625ml 大容量加上 500ml 補充包的大賞限定組合。"
+      },
+      links: [
+        { type: "oliveyoung", url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005422" }
+      ],
+      search: { naver: "일리윤 세라마이드 아토 6.0 탑투토워시 기획" }
     }
   ]
 };
