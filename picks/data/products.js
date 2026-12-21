@@ -23,7 +23,7 @@
    ===================================================================== */
 
 window.JJ_PICKS = {
-  updated: "2026-12-16",
+  updated: "2026-12-22",
 
   categories: [
     {
@@ -42,6 +42,15 @@ window.JJ_PICKS = {
         en: "Base makeup",
         ja: "ベースメイク",
         zh: "底妝"
+      }
+    }
+    ,{
+      id: "eyes",
+      label: {
+        ko: "아이 메이크업",
+        en: "Eye makeup",
+        ja: "アイメイク",
+        zh: "眼妝"
       }
     }
     /* 다음 카테고리 예시
@@ -294,6 +303,40 @@ window.JJ_PICKS = {
         { type: "oliveyoung", url: "https://oy.run/WakKAjJ8WNiOdJ" }
       ],
       search: { naver: "더샘 커버 퍼펙션 컨실러 펜슬 1호 클리어베이지" }
+    },
+
+    /* 8 ---------------------------------------------------------------- */
+    {
+      id: "etude-curl-fix-mascara",
+      category: "eyes",
+      brand: "ETUDE",
+      brandKo: "에뛰드",
+      size: { ko: "컬 픽스 마스카라 1+1 어워즈 한정 기획", en: "Curl Fix Mascara 1+1 Awards limited set", ja: "カールフィックス マスカラ 1+1 アワード限定セット", zh: "Curl Fix 睫毛膏 1+1 大賞限定組" },
+      image: "assets/etude-curl-fix-mascara.jpg",
+      imgPos: "50% 50%",
+      name: {
+        ko: "컬 픽스 마스카라 1+1",
+        en: "Curl Fix Mascara 1+1",
+        ja: "カールフィックス マスカラ 1+1",
+        zh: "Curl Fix 捲翹睫毛膏 1+1"
+      },
+      priceHint: { ko: "1만원대", en: "around ₩15,000", ja: "1万ウォン台", zh: "約1.5萬韓元" },
+      tags: {
+        ko: ["마스카라 유목민", "컬링 고정력"],
+        en: ["Mascara nomads", "Curl hold"],
+        ja: ["マスカラ難民", "カールキープ"],
+        zh: ["睫毛膏游牧民族", "捲翹定型"]
+      },
+      comment: {
+        ko: "마스카라 유목민들, 이제 여기 정착하세요. 아침에 올린 컬이 저녁까지 내려오지 않아 하루 종일 또렷합니다. 올리브영 어워즈 아이메이크업 2년 연속 1위, 지금은 1+1 한정 기획으로 만날 수 있습니다.",
+        en: "Mascara nomads, settle down here. The curl you lift in the morning holds through the evening without drooping. Two years running an Olive Young Awards eye-makeup winner, and right now it comes as a 1+1 limited set.",
+        ja: "マスカラ難民の方、もうここに定住しましょう。朝上げたカールが夜まで下がらず、一日中くっきり。オリーブヤングアワードのアイメイク部門で2年連続1位、今は1+1の限定セットで手に入ります。",
+        zh: "睫毛膏游牧民族，就在這裡定居吧。早上刷起的捲翹撐到晚上也不塌，整天都清晰有神。Olive Young 大賞眼妝部門連續兩年第一名，現在還是 1+1 限定組合。"
+      },
+      links: [
+        { type: "oliveyoung", url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000238632" }
+      ],
+      search: { naver: "에뛰드 컬 픽스 마스카라 1+1" }
     }
   ]
 };
