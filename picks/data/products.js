@@ -23,7 +23,7 @@
    ===================================================================== */
 
 window.JJ_PICKS = {
-  updated: "2026-12-22",
+  updated: "2026-12-23",
 
   categories: [
     {
@@ -60,6 +60,15 @@ window.JJ_PICKS = {
         en: "Body care",
         ja: "ボディケア",
         zh: "身體保養"
+      }
+    }
+    ,{
+      id: "cheek",
+      label: {
+        ko: "치크 메이크업",
+        en: "Cheek makeup",
+        ja: "チークメイク",
+        zh: "腮紅"
       }
     }
     /* 다음 카테고리 예시
@@ -380,6 +389,41 @@ window.JJ_PICKS = {
         { type: "oliveyoung", url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005422" }
       ],
       search: { naver: "일리윤 세라마이드 아토 6.0 탑투토워시 기획" }
+    },
+
+    /* 10 --------------------------------------------------------------- */
+    {
+      id: "etude-kongkong-blusher",
+      category: "cheek",
+      brand: "ETUDE",
+      brandKo: "에뛰드",
+      size: { ko: "7g · 5컬러", en: "7g · 5 colors", ja: "7g・5カラー", zh: "7g・5色" },
+      image: "assets/etude-kongkong-blusher.jpg",
+      imgPos: "50% 50%",
+      name: {
+        ko: "콩콩 블러셔 5 Colors",
+        en: "KongKong Blusher 5 Colors",
+        ja: "コングコング ブラッシャー 5 Colors",
+        zh: "KongKong 腮紅 5 Colors"
+      },
+      priceHint: { ko: "1만원대", en: "around ₩11,000", ja: "約1万1千ウォン", zh: "約1.1萬韓元" },
+      tags: {
+        ko: ["21호 파데", "자연스러운 생기"],
+        en: ["Shade 21 base", "Natural flush"],
+        ja: ["21号ファンデ", "自然な血色感"],
+        zh: ["21號粉底", "自然好氣色"]
+      },
+      comment: {
+        ko: "파데 21호에 01번 자연스러운 생기템",
+        en: "For shade 21 foundation, No. 01 is the natural pick that brings a soft, healthy glow.",
+        ja: "ファンデ21号に01番、自然な血色感が出るおすすめアイテム。",
+        zh: "21號粉底配01號，自然好氣色的推薦單品。"
+      },
+      commentShort: true,
+      links: [
+        { type: "oliveyoung", url: "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000249263" }
+      ],
+      search: { naver: "에뛰드 콩콩 블러셔" }
     }
   ]
 };
