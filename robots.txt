@@ -1,0 +1,30 @@
+# JJ BEAUTY LAB — https://jj-beautylab.github.io/
+User-agent: *
+Allow: /
+Disallow: /vip/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /vip/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /vip/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /vip/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /vip/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /vip/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /vip/
+
+Sitemap: https://jj-beautylab.github.io/sitemap.xml
